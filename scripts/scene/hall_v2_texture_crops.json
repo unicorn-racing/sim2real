@@ -1,0 +1,289 @@
+{
+ "note": "Crops of IMG_0505 (2026-11-23) for hall v2 textures. Pixel corners in the extracted 1080x1920 frames (quad) or a COLMAP-registered undistorted frame (plane). Sizes: door 2.10 x 1.15 m (scene_spec door candidate D00 width, lintel 2.3 m band); wood panel module 1.37 m tall (frame 40: joints 1.10 / 2.47 m above the floor, door = 2.10 m); px/m in frame 1149 from the panel width. albedo_lin: judged means (no grey card).",
+ "ppm": 256,
+ "white_albedo": 0.62,
+ "crops": [
+  {
+   "name": "floor_laminate",
+   "kind": "plane",
+   "frame_name": "hall/hall_000446.jpg",
+   "z": 0.0,
+   "centre_px": [
+    300,
+    1560
+   ],
+   "size_m": 1.4,
+   "ppm": 400,
+   "clip_highlights": 1.25,
+   "delight_sigma_m": 0.12,
+   "tile": "none",
+   "albedo_lin": [
+    0.27,
+    0.15,
+    0.065
+   ],
+   "roughness": 0.2,
+   "roughness_var": 0.04,
+   "normal_strength": 0.4,
+   "note": "grain source for the board synthesis (hall_v2_floor_planks.py): glossy laminate boards; mirror-like reflections of lamps and windows -> roughness 0.2 (estimate)",
+   "align": "horizontal"
+  },
+  {
+   "name": "wood_veneer",
+   "kind": "quad",
+   "frame": 1149,
+   "quad_px": [
+    [
+     650,
+     735
+    ],
+    [
+     955,
+     730
+    ],
+    [
+     970,
+     1125
+    ],
+    [
+     645,
+     1130
+    ]
+   ],
+   "size_m": [
+    0.78,
+    1.02
+   ],
+   "delight_sigma_m": 0.3,
+   "tile": "xy",
+   "albedo_lin": [
+    0.43,
+    0.27,
+    0.085
+   ],
+   "roughness": 0.38,
+   "roughness_var": 0.04,
+   "normal_strength": 0.3,
+   "note": "wall panel veneer between joints (pilaster between two curtains); lamp streaks on the panels -> semi-gloss"
+  },
+  {
+   "name": "white_panel",
+   "kind": "quad",
+   "frame": 40,
+   "quad_px": [
+    [
+     10,
+     1038
+    ],
+    [
+     180,
+     1036
+    ],
+    [
+     180,
+     1188
+    ],
+    [
+     10,
+     1190
+    ]
+   ],
+   "size_m": [
+    0.69,
+    0.62
+   ],
+   "delight_sigma_m": 0.02,
+   "tile": "xy",
+   "albedo_lin": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "roughness": 0.55,
+   "roughness_var": 0.03,
+   "normal_strength": 0.2,
+   "note": "white base band 0.08-0.71 m, left of the door in frame 40",
+   "flat": true
+  },
+  {
+   "name": "white_upper",
+   "kind": "quad",
+   "frame": 1149,
+   "quad_px": [
+    [
+     700,
+     210
+    ],
+    [
+     900,
+     210
+    ],
+    [
+     900,
+     460
+    ],
+    [
+     700,
+     460
+    ]
+   ],
+   "size_m": [
+    0.5,
+    0.62
+   ],
+   "delight_sigma_m": 0.02,
+   "tile": "xy",
+   "albedo_lin": [
+    0.64,
+    0.63,
+    0.6
+   ],
+   "roughness": 0.7,
+   "roughness_var": 0.03,
+   "normal_strength": 0.2,
+   "note": "white upper wall above the wood band",
+   "flat": true
+  },
+  {
+   "name": "curtain_fabric",
+   "kind": "quad",
+   "frame": 1149,
+   "quad_px": [
+    [
+     100,
+     420
+    ],
+    [
+     600,
+     420
+    ],
+    [
+     600,
+     1450
+    ],
+    [
+     100,
+     1450
+    ]
+   ],
+   "size_m": [
+    1.25,
+    2.58
+   ],
+   "delight_sigma_m": 0.12,
+   "tile": "xy",
+   "albedo_lin": [
+    0.5,
+    0.5,
+    0.47
+   ],
+   "roughness": 0.9,
+   "roughness_var": 0.03,
+   "normal_strength": 3.0,
+   "ppm": 200,
+   "note": "grey-beige damask curtain, pleat period ~0.25 m; pleat shading partly kept in the normal map",
+   "align": "vertical"
+  },
+  {
+   "name": "valance_fabric",
+   "kind": "quad",
+   "frame": 1149,
+   "quad_px": [
+    [
+     0,
+     205
+    ],
+    [
+     600,
+     205
+    ],
+    [
+     600,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "size_m": [
+    1.5,
+    0.39
+   ],
+   "delight_sigma_m": 0.3,
+   "tile": "x",
+   "albedo_lin": [
+    0.45,
+    0.45,
+    0.43
+   ],
+   "roughness": 0.9,
+   "roughness_var": 0.03,
+   "normal_strength": 2.0,
+   "ppm": 200,
+   "note": "swag valance at the top of every curtain"
+  },
+  {
+   "name": "door_leaf",
+   "kind": "quad",
+   "frame": 40,
+   "quad_px": [
+    [
+     190,
+     705
+    ],
+    [
+     475,
+     697
+    ],
+    [
+     478,
+     1222
+    ],
+    [
+     188,
+     1210
+    ]
+   ],
+   "size_m": [
+    1.15,
+    2.1
+   ],
+   "delight_sigma_m": 0.6,
+   "tile": "none",
+   "albedo_lin": [
+    0.3,
+    0.145,
+    0.075
+   ],
+   "roughness": 0.4,
+   "roughness_var": 0.03,
+   "normal_strength": 0.3,
+   "note": "double door (two leaves, long bar handles), frame 40 (slight motion blur)"
+  },
+  {
+   "name": "ceiling_board",
+   "kind": "plane",
+   "frame_name": "hall/hall_000786.jpg",
+   "z": 6.58,
+   "centre_px": [
+    318,
+    340
+   ],
+   "size_m": 0.8,
+   "ppm": 200,
+   "delight_sigma_m": 0.2,
+   "tile": "xy",
+   "albedo_lin": [
+    0.66,
+    0.66,
+    0.64
+   ],
+   "roughness": 0.9,
+   "roughness_var": 0.02,
+   "normal_strength": 0.2,
+   "note": "lower ceiling level between the coffers",
+   "flat": true
+  }
+ ]
+}

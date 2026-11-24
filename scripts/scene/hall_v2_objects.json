@@ -1,0 +1,329 @@
+{
+ "note": "Hall v2 object list from the 2026-11-23 video review (frames named below) and the lidar B1 objects of hall v1 (ids O...). Placement, size and yaw come from the lidar box of the listed ids; shape and colour from the frames. 'ghost': lidar points with no solid object in the video at that place and that the 2D Hokuyo sees through on 11-11 (the pcd has mirror points below the floor there: reflections in the glossy floor); removed. 'unidentified': kept as lidar prisms with a neutral material (no clear view in the video).",
+ "assets": {
+  "stage_steps": {
+   "source": "bpy (blender/hall_v2_assets.py)",
+   "licence": "own",
+   "frames": [
+    700,
+    1383
+   ],
+   "what": "low stage with three steps and the stage edge along the front, steps turning round the west end"
+  },
+  "door_double": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    0,
+    40,
+    82
+   ],
+   "what": "wood double door, 2.1 m, steel bar handles, casing"
+  },
+  "door_single": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    40,
+    82
+   ],
+   "what": "wood single door, 2.1 m, lever handle, casing"
+  },
+  "whiteboard_mobile": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    1344,
+    1354,
+    1360
+   ],
+   "what": "large whiteboard on a two-leg stand with casters"
+  },
+  "whiteboard_stand": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    700,
+    1300
+   ],
+   "what": "small whiteboard on legs beside the stage"
+  },
+  "fire_extinguisher": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    82,
+    1321,
+    1330
+   ],
+   "what": "red extinguisher on a small red stand"
+  },
+  "round_table": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    21,
+    40,
+    66
+   ],
+   "what": "round folding table (operator desk), wood top, metal legs"
+  },
+  "downlight": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    772,
+    815,
+    1465
+   ],
+   "what": "recessed round downlight, white ring, lit lens"
+  },
+  "ring_fixture": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    928,
+    952,
+    972
+   ],
+   "what": "large hanging decorative ring (aluminium)"
+  },
+  "light_batten": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    615,
+    1383,
+    1399
+   ],
+   "what": "black lighting bar with spot lights"
+  },
+  "screen_case": {
+   "source": "bpy",
+   "licence": "own",
+   "frames": [
+    700,
+    1383
+   ],
+   "what": "white case of the roll-up projection screen above the stage (screen rolled up on 2026-11-23; down in the 11-11 lidar map)"
+  }
+ },
+ "objects": {
+  "O293": "stage",
+  "O294": "stage",
+  "O295": "stage",
+  "O296": "stage",
+  "O312": "stage",
+  "O351": "stage",
+  "O362": "stage",
+  "O255": "whiteboard_stand",
+  "O265": "whiteboard_stand",
+  "O275": "whiteboard_mobile",
+  "O276": "whiteboard_mobile",
+  "O299": "whiteboard_mobile",
+  "O287": "fire_extinguisher",
+  "O291": "fire_extinguisher",
+  "O292": "fire_extinguisher",
+  "O315": "round_table",
+  "O319": "round_table",
+  "O321": "round_table",
+  "O322": "round_table",
+  "O323": "round_table",
+  "O324": "round_table",
+  "O284": "ghost",
+  "O383": "ghost",
+  "O289": "ghost",
+  "O326": "ghost",
+  "O356": "ghost",
+  "O357": "ghost",
+  "O365": "ghost",
+  "O367": "ghost",
+  "O368": "ghost",
+  "O369": "ghost",
+  "O314": "ghost",
+  "O274": "unidentified",
+  "O271": "unidentified",
+  "O304": "unidentified",
+  "O305": "unidentified",
+  "O306": "unidentified",
+  "O307": "unidentified",
+  "O308": "unidentified",
+  "O311": "unidentified",
+  "O361": "unidentified",
+  "O376": "unidentified",
+  "O377": "unidentified",
+  "O382": "unidentified"
+ },
+ "groups": {
+  "whiteboard_stand": {
+   "ids": [
+    "O255",
+    "O265"
+   ],
+   "params": {
+    "width": 1.16,
+    "board_h": 0.75,
+    "board_bottom": 0.88
+   }
+  },
+  "whiteboard_mobile": {
+   "ids": [
+    "O275",
+    "O276",
+    "O299"
+   ],
+   "params": {
+    "width": 2.4,
+    "board_h": 1.2,
+    "board_bottom": 0.62
+   }
+  },
+  "round_table": {
+   "ids": [
+    "O315",
+    "O319",
+    "O321",
+    "O322",
+    "O323",
+    "O324"
+   ],
+   "params": {
+    "diameter": 1.5,
+    "height": 0.72
+   }
+  }
+ },
+ "doors": [
+  {
+   "id": "door_N1",
+   "asset": "door_single",
+   "edge": 14,
+   "u_range": [
+    15.7,
+    16.88
+   ],
+   "lidar": "D00/D06 (medium)",
+   "frames": [
+    1422
+   ]
+  },
+  {
+   "id": "door_S1",
+   "asset": "door_double",
+   "edge": 8,
+   "u_range": [
+    5.69,
+    7.34
+   ],
+   "lidar": "D02/D08 (medium)",
+   "frames": [
+    40
+   ]
+  },
+  {
+   "id": "door_S2",
+   "asset": "door_double",
+   "edge": 0,
+   "u_range": [
+    0.33,
+    2.13
+   ],
+   "lidar": "D01/D05 (low; the chair store, open in frame 0)",
+   "frames": [
+    0,
+    21
+   ]
+  },
+  {
+   "id": "door_S3",
+   "asset": "door_single",
+   "edge": 10,
+   "u_range": [
+    11.64,
+    12.44
+   ],
+   "lidar": "D07 (low)",
+   "frames": [
+    82
+   ]
+  }
+ ],
+ "door_height": 2.1,
+ "ceiling": {
+  "rings": [
+   {
+    "ab": [
+     8.15,
+     10.85
+    ],
+    "z": 6.35,
+    "diameter": 2.0
+   },
+   {
+    "ab": [
+     8.2,
+     6.0
+    ],
+    "z": 6.35,
+    "diameter": 2.0
+   }
+  ],
+  "rings_note": "centres from the lidar ceiling-fixture arcs in the central coffer (scene_spec), diameter and height estimated from frames 928-972",
+  "battens": [
+   {
+    "a": [
+     5.45,
+     10.85
+    ],
+    "b": 14.7,
+    "z": 6.45,
+    "spots": 4
+   },
+   {
+    "a": [
+     5.45,
+     10.85
+    ],
+    "b": -2.75,
+    "z": 6.45,
+    "spots": 4
+   },
+   {
+    "a": [
+     4.95,
+     11.37
+    ],
+    "b": 18.75,
+    "z": 4.15,
+    "spots": 8
+   }
+  ],
+  "battens_note": "the two bars across the central coffer: lidar ceiling fixtures at b 14.7 and -2.75 (1.7 m pieces); the stage bar: in front of the screen case (frames 1383, 1399), height from the lidar panel top",
+  "downlights_per_side_coffer": 2,
+  "downlights_note": "frames 815, 1465: two downlights on the long centre line of every side coffer (plus an air diffuser, not modelled); central coffer: a few downlights along its edges (frame 952); one between neighbouring side coffers (frame 1465)",
+  "cct_K": {
+   "downlight": 4000,
+   "cove_side": 6500,
+   "cove_central": 4000
+  },
+  "cct_note": "phone auto white balance, no grey card: side-coffer coves measure ~1300-1500 K bluer than the lamp-lit ceiling in the same frames (McCamy on sRGB, frames 815/1465/952); the central cove has the tint of the lamp-lit ceiling. Absolute values assumed (4000 K for the lamps).",
+  "color_rel": {
+   "downlight": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cove_side": [
+    0.67,
+    0.85,
+    1.0
+   ],
+   "cove_central": [
+    0.9,
+    1.0,
+    0.96
+   ]
+  },
+  "color_rel_note": "linear RGB of the lit cove bands divided by the lamp-lit ceiling in the same kind of frames (815/1465 vs 952), i.e. relative to the camera white balance; used instead of the CCT guesses"
+ }
+}

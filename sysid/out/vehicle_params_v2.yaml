@@ -1,0 +1,622 @@
+meta:
+  car: SRX_R_1
+  dataset: Learning_based_io 2026-11-11 (real car, 40 runs)
+  created: '2026-11-23'
+  fit: multi-step rollout (1 s) of a dynamic single-track model, fit on run index 1, evaluated on run index >= 2
+  conditions: unsuffixed / normal / slick are the dataset's run-name suffixes; each is a tire set (see tire_sets). The sets differ in friction
+    AND in ERPM-per-speed (wheel rolling radius).
+  tire_sets: {source: stated by the user on 2026-11-12, unsuffixed: 'tires covered with paper tape to make them as slippery as possible (alias:
+      taped)', normal: the tires with the best grip, slick: 'slippery, but more grip than the taped tires'}
+  units: SI; angles rad; servo in [0,1]; ERPM positive forward; forces per unit mass (m/s^2) inside the model
+  mass_note: 'mass = 4.8 kg weighed by the user. NOTE: this drivetrain has wheel_inertia_over_m 0.266; with the motor-current m_eff of 5.3 kg
+    that would mean 4.2 kg. kf and mw trade off (only kf/(1+mw) = 0.1261 is well determined); see randomization.explicit.wheel_inertia_and_thrust.'
+  version: v2
+  what_changed_vs_v1: 'steering, tires, chassis, IMU geometry: identical to v1 (the c2_do fit, reproduced bit for bit). Drivetrain: fitted as
+    a separate layer (A2: VESC loop + wheel equation driven by the MEASURED tire reaction, loss on wheel speed and motor current) instead of on
+    top of the tire model. Held-out wheel speed 0.038 vs 0.052 m/s (grip), current 2.3 vs 2.5 A; body vx 0.070 vs 0.060 m/s (grip), slip yaw rate
+    0.387 vs 0.360 rad/s (the v1 drivetrain partly absorbed tire-model error). mass = weighed 4.8 kg (v1: 4.801 from the current).'
+  source_model: ${SIM2REAL_RESULTS}/2026-11-23-dynamics-offline/layers/F_main/model.pt
+  results: ${SIM2REAL_RESULTS}/2026-11-23-dynamics-offline
+  numpy_vs_torch_max_abs_diff_1p5s:
+    unsuffixed: {vx: 0.0004479549124262183, vy: 0.00035192336436851157, r: 0.0003293040447867046, vw: 0.00011557174270518389}
+    normal: {vx: 1.5746229373281295e-05, vy: 2.4099848293102077e-06, r: 1.346740766572374e-05, vw: 1.6270834223064412e-05}
+    slick: {vx: 0.0006145146709626292, vy: 0.00015478732175394638, r: 0.0016131640020162763, vw: 0.00019131617058731898}
+f1tenth_gym:
+  unsuffixed: {mu: 0.3836, C_Sf: 15.8648, C_Sr: 13.8495, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.8, I: 0.06776, s_min: -0.4948, s_max: 0.4089,
+    sv_min: -21.102, sv_max: 21.102, v_switch: 15.76, a_max: 3.763, v_min: -5.0, v_max: 18.14, width: 0.2032, length: 0.58}
+  normal: {mu: 1.3451, C_Sf: 2.5164, C_Sr: 4.8391, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.8, I: 0.06776, s_min: -0.4948, s_max: 0.4089, sv_min: -21.102,
+    sv_max: 21.102, v_switch: 15.2, a_max: 7.803, v_min: -5.0, v_max: 17.5, width: 0.2032, length: 0.58}
+  slick: {mu: 0.5889, C_Sf: 8.5007, C_Sr: 7.7948, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.8, I: 0.06776, s_min: -0.4948, s_max: 0.4089, sv_min: -21.102,
+    sv_max: 21.102, v_switch: 13.74, a_max: 5.777, v_min: -5.0, v_max: 15.82, width: 0.2032, length: 0.58}
+f1tenth_gym_notes: [same keys as stack_master/config/SIM/dynamics.yaml; one block per tire set, 'the gym model has linear tires: mu * C_Sf and
+    mu * C_Sr are the fitted small-slip stiffnesses, mu the mean peak friction; it cannot saturate', 'h is the fitted effective load-transfer
+    height, not the CG height', m is the estimate from the motor current (not weighed); I = (Iz/m) * m, 's_min / s_max: wheel angle at the servo
+    limits 0.101 / 0.719 that the stack can command', 'sv_min / sv_max: the steering rate limit is not identified (not binding in the data); the
+    real actuator is about 55 ms delay + 10 ms lag', 'a_max = min(motor-limited launch acceleration, setpoint ramp of the speed loop, mu * g);
+    v_switch and v_max are extrapolated from the back-EMF constant (no data above 7.7 m/s)', 'apply ackermann_command_to_real to the commands:
+    without it steering and speed are wrong by more than any tire parameter matters']
+ackermann_command_to_real:
+  steer_scale: 0.7535
+  steer_offset_rad: -0.043
+  speed_scale: {unsuffixed: 1.1266, normal: 1.0869, slick: 0.9828}
+  note: delta_real = steer_scale * delta_cmd + steer_offset_rad ; v_wheel_real = speed_scale * v_cmd (steady state)
+model:
+  conditions: [unsuffixed, normal, slick]
+  geometry: {wheelbase: 0.33, lf: 0.158654, lr: 0.171346, h_cg: 0.013354, mass: 4.8, Iz: 0.06776, Iz_over_m: 0.014116, tau_load_transfer: 0.05,
+    aero_drag_over_m: 0.003919}
+  imu: {x_ahead_of_cg: 0.095071, y_left_of_cg: -0.032844, axis_yaw: 0.025319, x_ahead_of_rear_axle: 0.266417}
+  ackermann: {speed_to_erpm_gain: 3447.54, steering_angle_to_servo_gain: 0.5153, steering_angle_to_servo_offset: 0.41}
+  erpm_per_mps: {unsuffixed: 3060.0, normal: 3172.0, slick: 3508.0}
+  steering: {servo_zero: 0.439387, gain: 1.4622, cubic: 0.0, delay: 0.05452, lag: 0.010411, servo_min: 0.101, servo_max: 0.719, rate_limit: 14.431695}
+  tire:
+    type: pacejka
+    v_eps: 1.0
+    front_drive_coupling: 0.944044
+    open_diff_a0: 5.179786
+    conditions:
+      unsuffixed:
+        front: {B: 15.17218, C: 1.056059, D: 0.379815, E: 0.869269, stiffness_BCD: 6.085664, mu_at_5deg: 0.277, mu_at_10deg: 0.321, mu_at_20deg: 0.347,
+          mu_at_slip_1: 0.37}
+        rear: {B: 12.689522, C: 1.080761, D: 0.387376, E: -0.966003, stiffness_BCD: 5.312605, mu_at_5deg: 0.33, mu_at_10deg: 0.38, mu_at_20deg: 0.387,
+          mu_at_slip_1: 0.386}
+        kx: 1.446888
+      normal:
+        front: {B: 2.058306, C: 1.12859, D: 1.457135, E: 0.542863, stiffness_BCD: 3.384899, mu_at_5deg: 0.289, mu_at_10deg: 0.547, mu_at_20deg: 0.919,
+          mu_at_slip_1: 1.315}
+        rear: {B: 4.434403, C: 1.190391, D: 1.233115, E: -0.156252, stiffness_BCD: 6.509208, mu_at_5deg: 0.529, mu_at_10deg: 0.888, mu_at_20deg: 1.166,
+          mu_at_slip_1: 1.231}
+        kx: 2.3893
+      slick:
+        front: {B: 7.842403, C: 1.066655, D: 0.598424, E: 0.669232, stiffness_BCD: 5.005898, mu_at_5deg: 0.337, mu_at_10deg: 0.463, mu_at_20deg: 0.54,
+          mu_at_slip_1: 0.588}
+        rear: {B: 7.442031, C: 1.06466, D: 0.579334, E: -3.301453, stiffness_BCD: 4.590201, mu_at_5deg: 0.406, mu_at_10deg: 0.555, mu_at_20deg: 0.579,
+          mu_at_slip_1: 0.578}
+        kx: 1.583741
+  drivetrain: {ramp_erpm_per_s: 24751.3, delay: 0.006294, kp: 0.020433, ki: 0.007131, p_limit_drive: 67.84, p_limit_brake: 88.53, i_max: 90.46,
+    i_regen_battery: 17.83, min_erpm: 950.0, kp_off: 0.008568, p_limit_off: 58.29, thrust_per_amp_over_m: 0.159617, brake_gain_ratio: 1.437024,
+    wheel_inertia_over_m: 0.265802, friction_coulomb_over_m: 0.464688, friction_viscous_over_m: 0.186731, duty_V_per_erpm: 0.000267, duty_V_per_A: 0.0287,
+    v_nominal: 15.6}
+actuator_analysis:
+  erpm_per_mps:
+    unsuffixed: {median: 3059.300987554486, min: 3058.527802578369, max: 3060.0741725306025, n_runs: 2}
+    normal: {median: 3175.859502451188, min: 3167.436133097457, max: 3184.282871804919, n_runs: 2}
+    slick: {median: 3500.4658238483025, min: 3497.9658970990636, max: 3502.965750597542, n_runs: 2}
+  electrical: {power_W_per_erpm_A: 0.00024626361290856606, i2r_ohm: 0.0177715859704439, p0_W: 0.5180980663576921, power_fit_rms_W: 6.280332591378134,
+    power_fit_R2: 0.9957984232849485, duty_V_per_erpm: 0.0002670569506486916, duty_V_per_A: 0.02868253250479679, duty_V0: 0.12190087916604203,
+    v_in_median: 15.7}
+  vesc_pid_open_loop: {ramp: 25127.554803643266, delay: 0.01029968161565798, kp: 0.019866833555511908, ki: 0.009247379385552926, p_lim_drive: 63.27347863293212,
+    p_lim_brake: 56.73224481575907, i_max: 89.99216523728643, i_regen: 59.22488762552575, s_min: 988.9206530994561, kp_off: 0.008411252417667287,
+    p_lim_off: 48.037818979945}
+  steering_static:
+    unsuffixed: {gain_rad_per_unit: 1.3349667380122212, s0: 0.447995600590481, rms_deg: 1.0159114331366839, n: 16812}
+    normal: {gain_rad_per_unit: 1.437056772289601, s0: 0.4499235539540067, rms_deg: 0.6315861446965122, n: 19972}
+    slick: {gain_rad_per_unit: 1.364771986617847, s0: 0.4392180503249995, rms_deg: 0.8884984171103119, n: 23460}
+uncertainty_v2:
+  how: '16 of 24 bootstrap refits (runs resampled within tire set x grip/slip; screened: donut_normal_1); identified = bootstrap cv < 0.1 and
+    local Fisher sd(log) < 0.3'
+  parameters:
+    s0:
+      value: 0.4393866662033531
+      boot_mean: 0.43925832406936866
+      boot_sd: 0.001218729652091157
+      ci95: [0.4372286085465127, 0.44108727365694483]
+      identified: true
+    sg:
+      value: 1.4621998911871759
+      boot_mean: 1.5299789633801897
+      boot_sd: 0.04679187305443046
+      ci95: [1.463965018581309, 1.6076451602892947]
+      identified: true
+    tau_d:
+      value: 0.05452024601512832
+      boot_mean: 0.04618546485854831
+      boot_sd: 0.007417149795389973
+      ci95: [0.03349251733928021, 0.05650416599704596]
+      identified: false
+    tau_s:
+      value: 0.010410838203893678
+      boot_mean: 0.013666584852875231
+      boot_sd: 0.005174002474509421
+      ci95: [0.008948113043910542, 0.025879254627086318]
+      identified: false
+    s_rate:
+      value: 14.431695427116853
+      boot_mean: 11.44448155097609
+      boot_sd: 5.37834374361061
+      ci95: [5.083027219638646, 20.311879266607463]
+      identified: false
+    dr_ramp:
+      value: 24751.2977604603
+      boot_mean: 24799.01192313747
+      boot_sd: 93.9317392908562
+      ci95: [24636.638336369346, 24939.728041439987]
+      identified: true
+    dr_delay:
+      value: 0.006294495074169698
+      boot_mean: 0.006365784096502689
+      boot_sd: 0.0008928463338290399
+      ci95: [0.004876057633330684, 0.00788435188648399]
+      identified: false
+    dr_kp:
+      value: 0.02043335385696214
+      boot_mean: 0.02043634205047084
+      boot_sd: 0.0002667065363694484
+      ci95: [0.019919434022326384, 0.02079127761350714]
+      identified: true
+    dr_ki:
+      value: 0.0071308416464389126
+      boot_mean: 0.007472849199133666
+      boot_sd: 0.0007777732633824924
+      ci95: [0.006370689190010085, 0.008755635917100862]
+      identified: false
+    dr_plim:
+      value: 67.83547550846143
+      boot_mean: 68.84601544829115
+      boot_sd: 1.292060646507085
+      ci95: [65.88271244651823, 70.46462143341628]
+      identified: true
+    dr_pbrk:
+      value: 88.52994979668362
+      boot_mean: 88.69628576360829
+      boot_sd: 4.266406774259485
+      ci95: [79.89391285163005, 92.90353338482717]
+      identified: true
+    dr_imax:
+      value: 90.4639613386905
+      boot_mean: 94.85274792999894
+      boot_sd: 3.0764896277994795
+      ci95: [90.6183110318973, 99.92743924408056]
+      identified: true
+    dr_regen:
+      value: 17.830581112132748
+      boot_mean: 17.51483025599764
+      boot_sd: 0.7507925180079469
+      ci95: [15.755381885969799, 17.961209673915782]
+      identified: false
+    dr_kp0:
+      value: 0.008567509012252035
+      boot_mean: 0.008784442412242723
+      boot_sd: 0.00023335206756853837
+      ci95: [0.008416223720713482, 0.009116210258901388]
+      identified: true
+    dr_pb0:
+      value: 58.28555459120251
+      boot_mean: 58.926489391798704
+      boot_sd: 0.9448867521370479
+      ci95: [57.57426987074056, 60.527807996486494]
+      identified: true
+    dr_kf:
+      value: 0.15961698289304968
+      boot_mean: 0.15854538564562792
+      boot_sd: 0.003732488709167582
+      ci95: [0.15381297711500083, 0.16623931530371802]
+      identified: true
+    dr_kbr:
+      value: 1.4370238556246386
+      boot_mean: 1.3903628348821278
+      boot_sd: 0.040297366470109564
+      ci95: [1.3390588084360386, 1.4564119494683558]
+      identified: true
+    dr_mw:
+      value: 0.26580244038689743
+      boot_mean: 0.2689363438586961
+      boot_sd: 0.02036308948350044
+      ci95: [0.23928505937009498, 0.30752836679007967]
+      identified: true
+    dr_f0:
+      value: 0.4646879466964324
+      boot_mean: 0.5328212543939135
+      boot_sd: 0.11147734720832943
+      ci95: [0.34298961308610043, 0.68652031482919]
+      identified: false
+    dr_f1:
+      value: 0.1867306865600532
+      boot_mean: 0.16894713576762735
+      boot_sd: 0.038754136071034215
+      ci95: [0.11527442996078387, 0.24122683138272308]
+      identified: false
+    Csf[unsuffixed]:
+      value: 6.085663543486559
+      boot_mean: 5.001539148104543
+      boot_sd: 0.9730795534942538
+      ci95: [3.224932220629518, 6.351335876640124]
+      identified: false
+    Csf[normal]:
+      value: 3.3848992734420302
+      boot_mean: 3.5273644942072555
+      boot_sd: 0.2991640463352266
+      ci95: [2.9822372513291304, 3.94202533642328]
+      identified: true
+    Csf[slick]:
+      value: 5.005897754252961
+      boot_mean: 4.5398181059059795
+      boot_sd: 0.5912779096625284
+      ci95: [3.3269276513715376, 5.405689702753115]
+      identified: false
+    Cf[unsuffixed]:
+      value: 1.0560593287697302
+      boot_mean: 1.0812121265933907
+      boot_sd: 0.06871084525141757
+      ci95: [1.041423391887665, 1.2424837075596662]
+      identified: true
+    Cf[normal]:
+      value: 1.12858951174001
+      boot_mean: 1.1334623941717918
+      boot_sd: 0.04942023450635594
+      ci95: [1.0793750150846595, 1.234131301899537]
+      identified: true
+    Cf[slick]:
+      value: 1.0666552754704834
+      boot_mean: 1.1367471698491447
+      boot_sd: 0.10382266295480298
+      ci95: [1.035301561065902, 1.3430044717815262]
+      identified: true
+    Df[unsuffixed]:
+      value: 0.379814570371932
+      boot_mean: 0.38488916742580714
+      boot_sd: 0.008072419799183748
+      ci95: [0.37180030293910865, 0.3965356203769687]
+      identified: true
+    Df[normal]:
+      value: 1.4571348453243191
+      boot_mean: 1.3721777922136833
+      boot_sd: 0.08253162958838797
+      ci95: [1.2042800261010196, 1.4714322383525706]
+      identified: true
+    Df[slick]:
+      value: 0.5984236008794782
+      boot_mean: 0.597065079143184
+      boot_sd: 0.017855310397019982
+      ci95: [0.5713328514407359, 0.6246590137092195]
+      identified: true
+    Ef[unsuffixed]:
+      value: 0.8692687492550712
+      boot_mean: 0.8443345986265645
+      boot_sd: 0.02791856507070579
+      ci95: [0.7763669998452458, 0.8714006767146101]
+      identified: true
+    Ef[normal]:
+      value: 0.5428627876729832
+      boot_mean: 0.5575637160016091
+      boot_sd: 0.06257643169117363
+      ci95: [0.43799487378456625, 0.6388994552125437]
+      identified: false
+    Ef[slick]:
+      value: 0.6692319021423803
+      boot_mean: 0.6645455613194116
+      boot_sd: 0.05758967425435584
+      ci95: [0.5792734369929409, 0.7586872176224108]
+      identified: true
+    Csr[unsuffixed]:
+      value: 5.3126051378161465
+      boot_mean: 5.914659323166914
+      boot_sd: 1.1495620743590642
+      ci95: [4.507443527065506, 8.187505759156638]
+      identified: false
+    Csr[normal]:
+      value: 6.509208460639151
+      boot_mean: 7.137586270776603
+      boot_sd: 0.7030230308634156
+      ci95: [5.900260090173419, 8.078348933633903]
+      identified: true
+    Csr[slick]:
+      value: 4.590201390584344
+      boot_mean: 5.499879148577639
+      boot_sd: 2.0278206742277405
+      ci95: [4.430412957241264, 10.390407906966075]
+      identified: false
+    Cr[unsuffixed]:
+      value: 1.0807609480298375
+      boot_mean: 1.099836274489626
+      boot_sd: 0.04360549064940798
+      ci95: [1.0654516772583478, 1.1998555908813338]
+      identified: true
+    Cr[normal]:
+      value: 1.1903905780395303
+      boot_mean: 1.1594545248887265
+      boot_sd: 0.06656566714848478
+      ci95: [1.0754428120497055, 1.2702670002238015]
+      identified: true
+    Cr[slick]:
+      value: 1.0646603541496746
+      boot_mean: 1.0687338545993819
+      boot_sd: 0.024534218678847558
+      ci95: [1.0347611501953595, 1.1220650350345664]
+      identified: true
+    Dr[unsuffixed]:
+      value: 0.38737592573769264
+      boot_mean: 0.3941998403199849
+      boot_sd: 0.007812419986559297
+      ci95: [0.38485413401361934, 0.4071802838522631]
+      identified: true
+    Dr[normal]:
+      value: 1.2331149865866606
+      boot_mean: 1.24097709085647
+      boot_sd: 0.0780871505126086
+      ci95: [1.1033673695121395, 1.3508721748268118]
+      identified: true
+    Dr[slick]:
+      value: 0.5793341961154882
+      boot_mean: 0.5840889812680439
+      boot_sd: 0.010864411403062666
+      ci95: [0.5678411456259899, 0.6016012304229689]
+      identified: true
+    Er[unsuffixed]:
+      value: -0.9660029741102307
+      boot_mean: -0.4538218139705159
+      boot_sd: 0.9040748239674535
+      ci95: [-1.6912778435584412, 0.8950539468147211]
+      identified: false
+    Er[normal]:
+      value: -0.15625185725571988
+      boot_mean: 0.20364366221290858
+      boot_sd: 0.19303714005120595
+      ci95: [-0.11517822285480583, 0.5209903361425836]
+      identified: false
+    Er[slick]:
+      value: -3.301453333487693
+      boot_mean: -2.484371813624513
+      boot_sd: 1.553298749956938
+      ci95: [-3.450512977372406, 0.7623980429871101]
+      identified: false
+    kx[unsuffixed]:
+      value: 1.446888240525886
+      boot_mean: 1.4415914618970014
+      boot_sd: 0.06022195948576791
+      ci95: [1.3760956231455377, 1.575410008183041]
+      identified: true
+    kx[normal]:
+      value: 2.389300102409227
+      boot_mean: 2.361365764871361
+      boot_sd: 0.2337804488719848
+      ci95: [2.127750783835462, 2.8343900980603958]
+      identified: true
+    kx[slick]:
+      value: 1.5837410906066134
+      boot_mean: 1.6382836286887543
+      boot_sd: 0.2544199982373695
+      ci95: [1.4455947629930535, 2.277024295653156]
+      identified: false
+    k2:
+      value: 0.014115771468869392
+      boot_mean: 0.01519399319860585
+      boot_sd: 0.0008155104362465474
+      ci95: [0.013947811565765866, 0.0167251440107505]
+      identified: true
+    h:
+      value: 0.013354479126753785
+      boot_mean: 0.01791105118824975
+      boot_sd: 0.00514321737965191
+      ci95: [0.01100819363566876, 0.026268186084732126]
+      identified: false
+    gamma:
+      value: 0.9440440979724761
+      boot_mean: 0.9329470138517915
+      boot_sd: 0.036163182930514265
+      ci95: [0.8760122254084142, 0.9798229415076396]
+      identified: true
+    a0:
+      value: 5.179786280466245
+      boot_mean: 5.365349356870506
+      boot_sd: 0.5715732641914688
+      ci95: [4.254999599376328, 6.301686406117012]
+      identified: false
+    x_i:
+      value: 0.09507087450599071
+      boot_mean: 0.0967080225449801
+      boot_sd: 0.009366296041697355
+      ci95: [0.0866026244486896, 0.11534746965677671]
+      identified: true
+    y_i:
+      value: -0.03284435608062532
+      boot_mean: -0.03657338891942463
+      boot_sd: 0.00536652824534669
+      ci95: [-0.043059659952741754, -0.025568775289753126]
+      identified: false
+    eps:
+      value: 0.02531922678618398
+      boot_mean: 0.025545431759471937
+      boot_sd: 0.0010360046109265412
+      ci95: [0.02404398922108533, 0.0273411618947786]
+      identified: true
+    mu_peak_mean[unsuffixed]:
+      value: 0.3834498373747015
+      boot_mean: 0.3893654524710849
+      boot_sd: 0.007824548866125536
+      ci95: [0.378572617912028, 0.40160834349341734]
+      identified: null
+    mu_peak_front_minus_rear[unsuffixed]:
+      value: -0.007561355365760636
+      boot_mean: -0.00931067289417778
+      boot_sd: 0.00279834872960996
+      ci95: [-0.015371644290154557, -0.006097760862438142]
+      identified: null
+    stiff_mean[unsuffixed]:
+      value: 5.699134340651353
+      boot_mean: 5.4580992356357285
+      boot_sd: 0.711623101234722
+      ci95: [3.9967934791234687, 6.339270410673347]
+      identified: null
+    stiff_front_over_rear[unsuffixed]:
+      value: 1.1455139965452419
+      boot_mean: 0.8733461750382296
+      boot_sd: 0.2269533220152661
+      ci95: [0.5339602372631832, 1.1625000819148685]
+      identified: null
+    mu_peak_mean[normal]:
+      value: 1.3494329901619833
+      boot_mean: 1.3091005319457922
+      boot_sd: 0.07708925092085235
+      ci95: [1.160206289842034, 1.3909232942441996]
+      identified: null
+    mu_peak_front_minus_rear[normal]:
+      value: 0.2240198587376585
+      boot_mean: 0.13120070135721373
+      boot_sd: 0.04588204945534246
+      ci95: [0.054852470577716916, 0.21212895614646507]
+      identified: null
+    stiff_mean[normal]:
+      value: 4.947053867040591
+      boot_mean: 5.332475382491929
+      boot_sd: 0.49523313932111745
+      ci95: [4.441248670751275, 5.984209230573764]
+      identified: null
+    stiff_front_over_rear[normal]:
+      value: 0.5200170333935904
+      boot_mean: 0.495061001426517
+      boot_sd: 0.01615633624550817
+      ci95: [0.4701418368863131, 0.5199015569039168]
+      identified: null
+    mu_peak_mean[slick]:
+      value: 0.5892460024352522
+      boot_mean: 0.5908265705493666
+      boot_sd: 0.011246546098464668
+      ci95: [0.5736096525368177, 0.6067196746029004]
+      identified: null
+    mu_peak_front_minus_rear[slick]:
+      value: 0.019089404763990014
+      boot_mean: 0.012976097875140147
+      boot_sd: 0.01958999632649691
+      ci95: [-0.027539855142052788, 0.03854372986107267]
+      identified: null
+    stiff_mean[slick]:
+      value: 4.798049572418652
+      boot_mean: 5.01984862724181
+      boot_sd: 0.8869683577988471
+      ci95: [4.35434312055405, 6.978978588230729]
+      identified: null
+    stiff_front_over_rear[slick]:
+      value: 1.09056168309332
+      boot_mean: 0.9070153834203023
+      boot_sd: 0.2462261037506155
+      ci95: [0.32784976323248693, 1.0996324205322745]
+      identified: null
+    steer_delay_plus_lag:
+      value: 0.064931084219022
+      boot_mean: 0.05985204971142354
+      boot_sd: 0.005106730814984062
+      ci95: [0.05018568847680244, 0.06676968467641846]
+      identified: null
+    Iz:
+      value: 0.06775570305057307
+      boot_mean: 0.07293116735330807
+      boot_sd: 0.0039144500939834286
+      ci95: [0.06694949551567615, 0.08028069125160239]
+      identified: null
+    K_understeer[unsuffixed]:
+      value: 0.014440257637327121
+      boot_mean: 0.016990048871695158
+      boot_sd: 0.003793178642705703
+      ci95: [0.011144488988424529, 0.023380898620685365]
+      identified: null
+    K_understeer[normal]:
+      value: 0.017298983584141593
+      boot_mean: 0.026784101181103567
+      boot_sd: 0.030999754126392165
+      ci95: [0.01663090028518383, 0.09733669739516532]
+      identified: null
+    K_understeer[slick]:
+      value: 0.009383155267703084
+      boot_mean: 0.014278174966097472
+      boot_sd: 0.005284555462664866
+      ci95: [0.009171460805864224, 0.0264389038449307]
+      identified: null
+latency:
+  steering_command_to_yaw_onset_ms: 57.0
+  steering_model_same_detector_ms: 62.0
+  drive_command_to_current_onset_ms: {instantaneous: 3.399999999999799, averaged: -1.8041124150158794e-13}
+  vesc_state_rate_hz: 50
+  vesc_state_phase_after_command_ms: 4.2
+  imu_offsets_header_ms: {livox_vs_microstrain: 0.23460788959741882, vesc_imu_vs_microstrain: 0.5034160861193853}
+  glim_header_minus_motion_ms: -3.2098328421300866
+  glim_bag_minus_motion_ms: 119.54559813690426
+randomization:
+  file: ${SIM2REAL_RESULTS}/2026-11-23-dynamics-offline/randomization.yaml
+  explicit:
+    floor_friction_scale:
+      unsuffixed:
+        nominal: 1.0
+        range: [0.9478, 1.0522]
+        dist: uniform
+        applies_to: whole tire curve (D front and rear, stiffness with it)
+        per_run_min_max: [0.9818660669403659, 1.0502953634876002]
+        n_saturating_runs: 12
+        source: per-run friction scale fitted with everything else frozen; runs where > 5 % of samples exceed 0.6 of the peak
+      normal:
+        nominal: 1.0
+        range: [0.7953, 1.2047]
+        dist: uniform
+        applies_to: whole tire curve (D front and rear, stiffness with it)
+        per_run_min_max: [0.7829753514777256, 1.087070445915095]
+        n_saturating_runs: 8
+        source: per-run friction scale fitted with everything else frozen; runs where > 5 % of samples exceed 0.6 of the peak
+      slick:
+        nominal: 1.0
+        range: [0.9383, 1.0617]
+        dist: uniform
+        applies_to: whole tire curve (D front and rear, stiffness with it)
+        per_run_min_max: [0.9719125478830952, 1.0705307115527398]
+        n_saturating_runs: 9
+        source: per-run friction scale fitted with everything else frozen; runs where > 5 % of samples exceed 0.6 of the peak
+      caveat: for the normal tires the per-run scale mixes floor / run variation with model error in high-grip drifting (spin_normal_1 0.78, spin_normal_2
+        0.88; the model's known weak spot), so its range is an upper bound
+      second_day_check: 'yes if the floor differs: per-run friction scale with the same tire set (needs the tire set to be known)'
+    battery:
+      rest_voltage_V:
+        range: [15.2, 16.5]
+        dist: uniform
+      internal_resistance_ohm:
+        nominal: 0.0209
+        range: [0.0147, 0.0274]
+      sag_under_load_V:
+        range: [0.04, 0.66]
+      use: v_in = V_rest - R * i_in; the model uses v_in only in the duty estimate (regen limit) and, in a simulator, in the duty/back-EMF top-speed
+        limit
+      source: VESC v_in / i_in of the 38 runs (0.1 V resolution)
+      second_day_check: 'yes: rest voltage, sag and R from VESC v_in / i_in of that day'
+    steering_zero_deg:
+      nominal: 0.0
+      std: 0.659
+      range: [-1.576, 0.851]
+      dist: normal
+      source: per-run trim fitted with the final model (all 38 runs); RacingSim option --steer-zero-std-deg
+      caveat: fitted together with the per-run friction scale on all 38 runs; the donut runs pull the zero to -1.0..-1.6 deg (the README's 0.40
+        deg is the std of the pac_cmd trims). Use 0.4-0.66 deg std.
+      second_day_check: 'yes: day-to-day zero (that session''s stack used a servo offset of 0.50; the mechanical zero must be re-fitted, not taken
+        from the config)'
+    wheel_inertia_and_thrust:
+      note: 'flat direction: thrust per amp (dr_kf) and wheel + driveline inertia / mass (dr_mw) trade off (bootstrap rho +0.84); only kf / (1
+        + mw) is well determined (0.1261). The drivetrain layer A2 (current + wheel speed with the measured load) puts mw at 0.266, which with
+        the motor-current m_eff of 5.3 kg implies a 4.2 kg car; the user-weighed 4.8 kg implies mw = 0.103 (refit with mw fixed: kf 0.1437, held-out
+        grip vx 0.077 instead of 0.070 m/s, yaw and position unchanged).'
+      mw_range: [0.1, 0.32]
+      kf_rule: kf = 0.1261 * (1 + mw)
+      dist: uniform in mw, kf from the rule
+      second_day_check: 'partly: a coast-down / launch on a weighed car with the wheels lifted would separate them (no real coast-down exists
+        in any recording: the VESC speed loop is always active and command 0 brakes)'
+    latency:
+      steering_dead_time_s:
+        nominal: 0.0545
+        range: [0.0445, 0.07]
+        dist: uniform
+        source: fit + servo-step events (yaw onset, real car 6.5 ms earlier than the model on the 10 ms grid, which itself is 4.6 ms late)
+      drive_command_delay_s:
+        nominal: 0.003
+        range: [0.0, 0.01]
+        dist: uniform
+        source: 'cmd_erpm steps -> VESC current: onset 3.4 ms (instantaneous) / -0.0 ms (averaged reading)'
+      vesc_state_rate_hz: 50
+      vesc_state_phase_after_command_s: 0.0042
+      imu_relative_offsets_s:
+        range: [-0.001, 0.001]
+        source: gyro alignment MicroStrain 3DM-GX5-25 / Livox / VESC IMU, header time
+      glim_gt_header_offset_s: {nominal: 0.0032, source: GLIM pose at header t describes the IMU at t + this}
+      not_in_data: 'scan -> stack -> command latency: the 11-11 laps were stack-driven (mux nav_1) but nav_1 is stamped at publish, so it is not
+        readable from headers'
+      second_day_check: 'partly: command -> VESC and servo -> yaw-rate events if commands are recorded; scan -> command only with stack-internal
+        stamps'
+  how_to_sample: The A3 (tire / chassis) parameters are strongly correlated (e.g. front and rear stiffness of the normal tires rho +0.98, front
+    and rear peak friction +0.96, see bootstrap.json corr). Independent uniform draws from the per-parameter ranges below create combinations
+    the data reject. Draw instead (a) one whole refit set from `replicates` (each a sysid model.pt), or (b) a multivariate normal with `cov` of
+    bootstrap.json, and add the explicit knobs (floor friction, steering zero, latency, battery) independently. The per-parameter ranges are for
+    reporting and for single-parameter sensitivity tests.

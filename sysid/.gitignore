@@ -1,0 +1,6 @@
+# Prepared arrays (60 MB) are rebuilt by prep.py from the raw runs; tmp is scratch.
+out/prep/
+out/tmp/
+.pydeps/
+# The fitted checkpoints are small and needed to re-run export.py and evaluate.py without a refit.
+!out/final/*.pt

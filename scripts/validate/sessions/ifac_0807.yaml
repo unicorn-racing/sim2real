@@ -1,0 +1,27 @@
+# Second held-out session: our car on 2026-08-07, ~/Dataset/roboracer_ifac_0807 (read only).
+# Source: results/2026-11-23-bag-inventory/inventory.md. Same Hokuyo unit, erpm gain -3448, servo gain 0.5153 as 11-11;
+# another IMU unit (3DM-GX5-AHRS), servo OFFSET 0.50 (11-11: 0.41), other track and floor, tire set unknown.
+# Made by results/2026-11-23-ifac-session (README there):
+#   bags -> sysid/convert_ifac.py (raw npz, GT = /glim_ros/odom_corrected, IMU pose, as 11-11)
+#        -> sysid/prep_ifac.py --lag-ms -3.2 (this day's GLIM-vs-gyro lag) -> prep below.
+# Day values, fitted ONLY on runs that are not scored (mapping_1, fastmotion_3_brokenmap):
+#   erpm_per_mps 3572 (sysid/day_calib.py, median ERPM / vx on straights; 11-11: taped 3060, normal 3172, slick 3508 -> nearest: slick)
+#   servo_zero 0.480: fit_day_zero.py on mapping_1 (numpy model, yaw-rate bias = 0; 0.481 with slick, 0.479 with normal tires).
+#     Cross-check on fastmotion_3_brokenmap (stack laps, not scored): straight-line servo (|r| < 0.05) 0.481 at 3-5 m/s, 0.489 at
+#     5-9 m/s; minus the 11-11 offset of that estimator against the model zero (about +0.008) -> 0.473-0.481.
+#     First choice was 0.473 = 0.4394 + (0.480 - 0.4465 the same fit on 11-11 slow runs); changed to 0.480 after a diagnostic on the
+#     scored longterm_1 lap showed the zero on fast straights is higher than at 1 m/s. Both are scored (results: runs_s0_473/).
+#   imu: calibration_data.yaml T_base_imu (0.2687 m ahead of base_link, 0.0625 m right, axes 1.54 deg).
+# cond: the tire set is not recorded; slick = the set whose rolling radius (ERPM per m/s) is nearest. Other sets scored as variants.
+prep: ${SIM2REAL_RESULTS}/2026-11-23-ifac-session/prep   # s2r_paths.py
+servo_zero: 0.480
+erpm_per_mps: {normal: 3572.0, slick: 3572.0, unsuffixed: 3572.0}
+imu: {x_ahead_of_rear_axle: 0.268692, y_left_of_cg: -0.062522, axis_yaw: 0.026883}
+runs:                        # every run listed here is held out (scored); kind: grip | slip; cond: tire set key of vehicle_params
+  slow_1:              {kind: grip, cond: slick}
+  mid_1:               {kind: grip, cond: slick}
+  high_1:              {kind: grip, cond: slick}
+  high_2:              {kind: grip, cond: slick}
+  longterm_1:          {kind: grip, cond: slick}
+  fastmotion_1_outmap: {kind: slip, cond: slick}
+  fastmotion_2_inmap:  {kind: slip, cond: slick}

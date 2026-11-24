@@ -1,0 +1,171 @@
+meta:
+  car: SRX_R_1
+  dataset: Learning_based_io 2026-11-11 (real car, 40 runs)
+  created: 2026-11-12 13:19
+  fit: multi-step rollout (1 s) of a dynamic single-track model, fit on run index 1, evaluated on run index >= 2
+  conditions: unsuffixed / normal / slick are the dataset's run-name suffixes; each is a tire set (see tire_sets). The sets differ in friction
+    AND in ERPM-per-speed (wheel rolling radius).
+  tire_sets: {source: stated by the user on 2026-11-12, unsuffixed: 'tires covered with paper tape to make them as slippery as possible (alias:
+      taped)', normal: the tires with the best grip, slick: 'slippery, but more grip than the taped tires'}
+  units: SI; angles rad; servo in [0,1]; ERPM positive forward; forces per unit mass (m/s^2) inside the model
+  mass_note: mass is not identifiable from motion; the value is an estimate from the motor current (see README). The user confirmed on 2026-11-12
+    that the car weighs 4.8 kg.
+  numpy_vs_torch_max_abs_diff_1p5s:
+    unsuffixed: {vx: 0.00041656597064632095, vy: 0.00032156998662302705, r: 0.00032749933515718865, vw: 0.00011513947207615616}
+    normal: {vx: 5.047481047970592e-05, vy: 7.681046811203185e-06, r: 4.1105183921974486e-05, vw: 5.097892676042548e-05}
+    slick: {vx: 0.0005364683227779832, vy: 0.00018431706197076514, r: 0.0017712343463012203, vw: 0.000168421460026158}
+f1tenth_gym:
+  unsuffixed: {mu: 0.3836, C_Sf: 15.8648, C_Sr: 13.8495, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.801, I: 0.06778, s_min: -0.4948, s_max: 0.4089,
+    sv_min: -21.102, sv_max: 21.102, v_switch: 15.62, a_max: 3.763, v_min: -5.0, v_max: 18.14, width: 0.2032, length: 0.58}
+  normal: {mu: 1.3451, C_Sf: 2.5164, C_Sr: 4.8391, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.801, I: 0.06778, s_min: -0.4948, s_max: 0.4089, sv_min: -21.102,
+    sv_max: 21.102, v_switch: 15.07, a_max: 7.633, v_min: -5.0, v_max: 17.5, width: 0.2032, length: 0.58}
+  slick: {mu: 0.5889, C_Sf: 8.5007, C_Sr: 7.7948, lf: 0.15865, lr: 0.17135, h: 0.0134, m: 4.801, I: 0.06778, s_min: -0.4948, s_max: 0.4089, sv_min: -21.102,
+    sv_max: 21.102, v_switch: 13.62, a_max: 5.777, v_min: -5.0, v_max: 15.82, width: 0.2032, length: 0.58}
+f1tenth_gym_notes: [same keys as stack_master/config/SIM/dynamics.yaml; one block per tire set, 'the gym model has linear tires: mu * C_Sf and
+    mu * C_Sr are the fitted small-slip stiffnesses, mu the mean peak friction; it cannot saturate', 'h is the fitted effective load-transfer
+    height, not the CG height', m is the estimate from the motor current (not weighed); I = (Iz/m) * m, 's_min / s_max: wheel angle at the servo
+    limits 0.101 / 0.719 that the stack can command', 'sv_min / sv_max: the steering rate limit is not identified (not binding in the data); the
+    real actuator is about 55 ms delay + 10 ms lag', 'a_max = min(motor-limited launch acceleration, setpoint ramp of the speed loop, mu * g);
+    v_switch and v_max are extrapolated from the back-EMF constant (no data above 7.7 m/s)', 'apply ackermann_command_to_real to the commands:
+    without it steering and speed are wrong by more than any tire parameter matters']
+ackermann_command_to_real:
+  steer_scale: 0.7535
+  steer_offset_rad: -0.043
+  speed_scale: {unsuffixed: 1.1266, normal: 1.0869, slick: 0.9828}
+  note: delta_real = steer_scale * delta_cmd + steer_offset_rad ; v_wheel_real = speed_scale * v_cmd (steady state)
+model:
+  conditions: [unsuffixed, normal, slick]
+  geometry: {wheelbase: 0.33, lf: 0.158654, lr: 0.171346, h_cg: 0.013354, mass: 4.801, Iz: 0.06778, Iz_over_m: 0.014116, tau_load_transfer: 0.05,
+    aero_drag_over_m: 0.003919}
+  imu: {x_ahead_of_cg: 0.095071, y_left_of_cg: -0.032844, axis_yaw: 0.025319, x_ahead_of_rear_axle: 0.266417}
+  ackermann: {speed_to_erpm_gain: 3447.54, steering_angle_to_servo_gain: 0.5153, steering_angle_to_servo_offset: 0.41}
+  erpm_per_mps: {unsuffixed: 3060.0, normal: 3172.0, slick: 3508.0}
+  steering: {servo_zero: 0.439387, gain: 1.4622, cubic: 0.0, delay: 0.05452, lag: 0.010411, servo_min: 0.101, servo_max: 0.719, rate_limit: 14.431695}
+  tire:
+    type: pacejka
+    v_eps: 1.0
+    front_drive_coupling: 0.944044
+    open_diff_a0: 5.179786
+    conditions:
+      unsuffixed:
+        front: {B: 15.17218, C: 1.056059, D: 0.379815, E: 0.869269, stiffness_BCD: 6.085664, mu_at_5deg: 0.277, mu_at_10deg: 0.321, mu_at_20deg: 0.347,
+          mu_at_slip_1: 0.37}
+        rear: {B: 12.689522, C: 1.080761, D: 0.387376, E: -0.966003, stiffness_BCD: 5.312605, mu_at_5deg: 0.33, mu_at_10deg: 0.38, mu_at_20deg: 0.387,
+          mu_at_slip_1: 0.386}
+        kx: 1.446888
+      normal:
+        front: {B: 2.058306, C: 1.12859, D: 1.457135, E: 0.542863, stiffness_BCD: 3.384899, mu_at_5deg: 0.289, mu_at_10deg: 0.547, mu_at_20deg: 0.919,
+          mu_at_slip_1: 1.315}
+        rear: {B: 4.434403, C: 1.190391, D: 1.233115, E: -0.156252, stiffness_BCD: 6.509208, mu_at_5deg: 0.529, mu_at_10deg: 0.888, mu_at_20deg: 1.166,
+          mu_at_slip_1: 1.231}
+        kx: 2.3893
+      slick:
+        front: {B: 7.842403, C: 1.066655, D: 0.598424, E: 0.669232, stiffness_BCD: 5.005898, mu_at_5deg: 0.337, mu_at_10deg: 0.463, mu_at_20deg: 0.54,
+          mu_at_slip_1: 0.588}
+        rear: {B: 7.442031, C: 1.06466, D: 0.579334, E: -3.301453, stiffness_BCD: 4.590201, mu_at_5deg: 0.406, mu_at_10deg: 0.555, mu_at_20deg: 0.579,
+          mu_at_slip_1: 0.578}
+        kx: 1.583741
+  drivetrain: {ramp_erpm_per_s: 24211.6, delay: 0.006004, kp: 0.024622, ki: 0.015074, p_limit_drive: 71.81, p_limit_brake: 77.48, i_max: 81.22,
+    i_regen_battery: 15.0, min_erpm: 950.0, kp_off: 0.010569, p_limit_off: 64.05, thrust_per_amp_over_m: 0.141635, brake_gain_ratio: 1.452771,
+    wheel_inertia_over_m: 0.102903, friction_coulomb_over_m: 0.563863, friction_viscous_over_m: 0.09615, duty_V_per_erpm: 0.000267, duty_V_per_A: 0.0287,
+    v_nominal: 15.6}
+actuator_analysis:
+  erpm_per_mps:
+    unsuffixed: {median: 3059.300987554486, min: 3058.527802578369, max: 3060.0741725306025, n_runs: 2}
+    normal: {median: 3175.859502451188, min: 3167.436133097457, max: 3184.282871804919, n_runs: 2}
+    slick: {median: 3500.4658238483025, min: 3497.9658970990636, max: 3502.965750597542, n_runs: 2}
+  electrical: {power_W_per_erpm_A: 0.00024626361290856606, i2r_ohm: 0.0177715859704439, p0_W: 0.5180980663576921, power_fit_rms_W: 6.280332591378134,
+    power_fit_R2: 0.9957984232849485, duty_V_per_erpm: 0.0002670569506486916, duty_V_per_A: 0.02868253250479679, duty_V0: 0.12190087916604203,
+    v_in_median: 15.7}
+  mass_estimate:
+    m_eff_kg: {unsuffixed: 5.158517404954534, normal: 5.35911593322996, slick: 5.368753405883621}
+    driveline_efficiency: {unsuffixed: 0.8434667204851223, normal: 0.8482332092043545, slick: 0.8731322776387413}
+    m_eff_mean_kg: 5.295462248022705
+    rotating_inertia_fraction: 0.10290298389895643
+    mass_kg: 4.801385366918052
+  vesc_pid_open_loop: {ramp: 25127.554803643266, delay: 0.01029968161565798, kp: 0.019866833555511908, ki: 0.009247379385552926, p_lim_drive: 63.27347863293212,
+    p_lim_brake: 56.73224481575907, i_max: 89.99216523728643, i_regen: 59.22488762552575, s_min: 988.9206530994561, kp_off: 0.008411252417667287,
+    p_lim_off: 48.037818979945}
+  vesc_pid_boot_std: {ramp: 62.331170573551134, delay: 0.00037285757534519817, kp: 0.00032146068306041544, ki: 0.00011467179167272821, p_lim_drive: 4.6517049695624895,
+    p_lim_brake: 11.076317009415094, i_max: 6.017131677545029, i_regen: 14.904582996932639, s_min: 27.385403021468658, kp_off: 0.00015573282924339976,
+    p_lim_off: 7.105427357601002e-15}
+  steering_static:
+    unsuffixed: {gain_rad_per_unit: 1.3349667380122212, s0: 0.447995600590481, rms_deg: 1.0159114331366839, n: 16812}
+    normal: {gain_rad_per_unit: 1.437056772289601, s0: 0.4499235539540067, rms_deg: 0.6315861446965122, n: 19972}
+    slick: {gain_rad_per_unit: 1.364771986617847, s0: 0.4392180503249995, rms_deg: 0.8884984171103119, n: 23460}
+uncertainty:
+  vehicle_tire_steering (measured wheel speed fit):
+    k2: {value: 0.014115771468869392, boot_mean: 0.014822493082588963, boot_std: 0.0005724234109832961, n_boot: 4}
+    h: {value: 0.013354479126753785, boot_mean: 0.013404306845261515, boot_std: 0.0018471868181436388, n_boot: 4}
+    gamma: {value: 0.9440440979724761, boot_mean: 0.9713924106207974, boot_std: 0.01675331159304881, n_boot: 4}
+    x_i: {value: 0.09507087450599071, boot_mean: 0.09384791164579952, boot_std: 0.008774051742418016, n_boot: 4}
+    y_i: {value: -0.03284435608062532, boot_mean: -0.034332354804068085, boot_std: 0.00384792433351708, n_boot: 4}
+    eps: {value: 0.02531922678618398, boot_mean: 0.02639239593738156, boot_std: 0.000726380677313239, n_boot: 4}
+    s0: {value: 0.4393866662033531, boot_mean: 0.4391458818983693, boot_std: 0.0014478423176835066, n_boot: 4}
+    sg: {value: 1.4621998911871759, boot_mean: 1.4784986625550889, boot_std: 0.03912258667010075, n_boot: 4}
+    tau_d: {value: 0.05452024601512832, boot_mean: 0.05093110742775795, boot_std: 0.004333709708061415, n_boot: 4}
+    tau_s: {value: 0.010410838203893678, boot_mean: 0.012447564695451304, boot_std: 0.0035944501137244464, n_boot: 4}
+    s_rate: {value: 14.431695427116853, boot_mean: 12.902610340112414, boot_std: 5.073445686823776, n_boot: 4}
+    Csf:
+      value: [6.085663543486559, 3.3848992734420302, 5.005897754252961]
+      boot_mean: [5.435381382276132, 3.4677754646222443, 5.081293539274238]
+      boot_std: [0.6837602871776923, 0.1368850334790941, 0.22434390142515698]
+      n_boot: 4
+    Cf:
+      value: [1.0560593287697302, 1.12858951174001, 1.0666552754704834]
+      boot_mean: [1.080530805048277, 1.13933058366165, 1.0558823839649385]
+      boot_std: [0.022219475891592746, 0.02012386361862354, 0.015876259051286496]
+      n_boot: 4
+    Df:
+      value: [0.379814570371932, 1.4571348453243191, 0.5984236008794782]
+      boot_mean: [0.38111741614476374, 1.4310687988777455, 0.59919266510661]
+      boot_std: [0.006608627297517673, 0.018752547491881027, 0.02781306256138652]
+      n_boot: 4
+    Ef:
+      value: [0.8692687492550712, 0.5428627876729832, 0.6692319021423803]
+      boot_mean: [0.8482246547317938, 0.5441916093901571, 0.6579085055198031]
+      boot_std: [0.021199093466375562, 0.021032751029507305, 0.07446606922962912]
+      n_boot: 4
+    Csr:
+      value: [5.3126051378161465, 6.509208460639151, 4.590201390584344]
+      boot_mean: [5.051968207068778, 6.856917067948084, 4.766770897237753]
+      boot_std: [0.7501820905482781, 0.509310607970742, 0.46650073478520926]
+      n_boot: 4
+    Cr:
+      value: [1.0807609480298375, 1.1903905780395303, 1.0646603541496746]
+      boot_mean: [1.0727972112980018, 1.2352770590542654, 1.0803944415541433]
+      boot_std: [0.01204215527358534, 0.07009601481403781, 0.0226827837695622]
+      n_boot: 4
+    Dr:
+      value: [0.38737592573769264, 1.2331149865866606, 0.5793341961154882]
+      boot_mean: [0.3889143698910379, 1.228284225594037, 0.5853271669528387]
+      boot_std: [0.0064012339693385765, 0.015631444021243068, 0.004595400548058802]
+      n_boot: 4
+    Er:
+      value: [-0.9660029741102307, -0.15625185725571988, -3.301453333487693]
+      boot_mean: [-1.522018057485047, 0.07857847774068283, -2.8025746718155276]
+      boot_std: [1.0102919966745119, 0.19130165862080759, 0.7777805362072099]
+      n_boot: 4
+    kx:
+      value: [1.446888240525886, 2.389300102409227, 1.5837410906066134]
+      boot_mean: [1.4420599348690124, 2.27788200661544, 1.6727408375246413]
+      boot_std: [0.01879364083452417, 0.03141933341552707, 0.17558071515343987]
+      n_boot: 4
+    a0: {value: 5.179786280466245, boot_mean: 5.32777678238861, boot_std: 0.30887305487058014, n_boot: 4}
+  drivetrain (command-mode fit):
+    dr_ramp: {value: 24211.560484163143, boot_mean: 23844.02728364039, boot_std: 272.7553411127245, n_boot: 3}
+    dr_delay: {value: 0.006003859061764857, boot_mean: 0.005505129186506534, boot_std: 0.0007296070829628344, n_boot: 3}
+    dr_kp: {value: 0.024622233715132877, boot_mean: 0.026324278138309565, boot_std: 0.0008281880783609298, n_boot: 3}
+    dr_ki: {value: 0.015073813979870114, boot_mean: 0.017930310927573967, boot_std: 0.001849053921410628, n_boot: 3}
+    dr_plim: {value: 71.81476727499735, boot_mean: 75.6361669857679, boot_std: 3.298199789912833, n_boot: 3}
+    dr_pbrk: {value: 77.47803642168299, boot_mean: 101.31503955743254, boot_std: 2.30126421414146, n_boot: 3}
+    dr_imax: {value: 81.22396947621007, boot_mean: 77.77424884868715, boot_std: 2.3980004578857614, n_boot: 3}
+    dr_regen: {value: 15.000000000000002, boot_mean: 11.009627294092056, boot_std: 3.34730765594563, n_boot: 3}
+    dr_smin: {value: 950.0, boot_mean: 950.0, boot_std: 0.0, n_boot: 3}
+    dr_kp0: {value: 0.010568791710633046, boot_mean: 0.010757285930622569, boot_std: 0.0005440299681852507, n_boot: 3}
+    dr_pb0: {value: 64.0507372402498, boot_mean: 72.4789615498281, boot_std: 2.405107224077406, n_boot: 3}
+    dr_kf: {value: 0.14163504685534958, boot_mean: 0.14714965506023805, boot_std: 0.003464362297456758, n_boot: 3}
+    dr_kbr: {value: 1.4527705976605239, boot_mean: 1.4365919996633638, boot_std: 0.06274669774634466, n_boot: 3}
+    dr_mw: {value: 0.10290298389895643, boot_mean: 0.13514110118634706, boot_std: 0.017267675795996203, n_boot: 3}
+    dr_f0: {value: 0.5638626439418055, boot_mean: 0.5921343645264991, boot_std: 0.05495740749310787, n_boot: 3}
+    dr_f1: {value: 0.09614999889319148, boot_mean: 0.10573266278579994, boot_std: 0.008346868168263136, n_boot: 3}
