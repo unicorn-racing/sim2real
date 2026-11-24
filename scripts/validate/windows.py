@@ -41,7 +41,7 @@ import common as C  # noqa: E402  (sysid/common.py: run lists, split, run classe
 
 PARAMS_FILE = os.path.join(SYSID, "out", "vehicle_params.yaml")
 METRICS_FILE = os.path.join(SYSID, "out", "metrics.json")
-MAIN_PREP = os.path.expanduser("~/hmcl_issac_project/HMCLab_Isaac62/sysid/out/prep")   # the main working copy (prep is not in git)
+MAIN_PREP = os.environ.get("SIM2REAL_PREP", "")   # another checkout's sysid/out/prep (prep is not in git); "" = none
 MIN_SPEED = 0.3
 DT200 = 0.005
 HIST_S = 1.0
@@ -50,9 +50,9 @@ SPIN_R = 4.0               # ... or |yaw rate| exceeds this [rad/s]. GLIM's accu
 
 
 def set_prep(path: str | None = None) -> str:
-    """Point sysid's common.load at the prepared runs. Default: <repo>/sysid/out/prep, else the main working copy."""
+    """Point sysid's common.load at the prepared runs. Default: <repo>/sysid/out/prep, else $SIM2REAL_PREP."""
     if not path:
-        path = C.PREP if os.path.isdir(C.PREP) else MAIN_PREP
+        path = C.PREP if os.path.isdir(C.PREP) or not MAIN_PREP else MAIN_PREP
     if not os.path.isdir(path):
         raise FileNotFoundError(f"prepared runs not found: {path} (run sysid/prep.py or pass --prep)")
     C.PREP = path
