@@ -1,9 +1,10 @@
 """Where sim2real reads and writes files that are not in git (result folders of earlier runs, fitted models, prepared data).
 
-Two folders, each set by an environment variable, else by the config file, else a default under the home folder:
+Each folder is set by an environment variable, else by the config file, else a default:
 
     SIM2REAL_RESULTS      dated result folders of this project (<YYYY-MM-DD>-<name>/)   default ~/sim2real_results
     SIM2REAL_LOC_RESULTS  result folders of the 2D-localization work (real-room map)    default ~/localization_results
+    SIM2REAL_PREP         another checkout's sysid/out/prep (validation harness)         default none (optional())
 
 Config file: $SIM2REAL_CONFIG, else ~/.config/sim2real/paths.env. KEY=VALUE lines (``#`` comments; ``~`` and $VARS are
 expanded), the same format as ``paths.env.example`` at the top of this repo, so a shell can ``source`` it too.
@@ -35,6 +36,12 @@ def folder(key: str) -> str:
     """The folder for SIM2REAL_RESULTS or SIM2REAL_LOC_RESULTS: environment, then config file, then default."""
     v = os.environ.get(key) or _config().get(key) or DEFAULTS[key]
     return os.path.abspath(os.path.expanduser(os.path.expandvars(v)))
+
+
+def optional(key: str) -> str:
+    """A folder without a default (SIM2REAL_PREP): environment, then config file, else ""."""
+    v = os.environ.get(key) or _config().get(key) or ""
+    return os.path.abspath(os.path.expanduser(os.path.expandvars(v))) if v else ""
 
 
 def results(*parts: str) -> str:

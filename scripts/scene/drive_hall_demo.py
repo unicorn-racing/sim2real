@@ -1,6 +1,6 @@
 """UNICORN_5 (physx) driving a real 11-11 GT path in a hall USD, chase-camera frames (Isaac Sim 6.2 RTX).
 
-    OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH=<worktree> ~/miniforge3/envs/hmclab62/bin/python \
+    OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH=<worktree> ~/miniforge3/envs/racing-sim/bin/python \
         scripts/scene/drive_hall_demo.py --hall <hall_v1_flat.usda> --variant flat --layout <hall_v1_layout.json> \
         --spec <scene_spec.json> --run slow_normal_1 --t0 20 --seconds 10 --out <frames_dir>
 

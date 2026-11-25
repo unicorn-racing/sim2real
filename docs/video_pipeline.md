@@ -49,7 +49,7 @@ $PY scripts/video/align_to_map.py --model $WORK/colmap/undist/sparse_txt --out $
 $BL -b --factory-startup -P blender/bake_from_photos.py -- prepare $H/hall_v1_flat.blend $WORK/bake
 $PY scripts/video/project_texels.py --bake $WORK/bake --cameras $WORK/align_mesh/cameras_F.json
 $BL -b --factory-startup -P blender/bake_from_photos.py -- apply $WORK/bake --name hall_v1_flat_baked
-OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/hmclab62/bin/python scripts/scene/check_usd_isaac.py \
+OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/racing-sim/bin/python scripts/scene/check_usd_isaac.py \
     --usd $WORK/bake/usd/hall_v1_flat_baked.usda --json $R/isaac_check.json --render $R/isaac_render.png \
     --eye 9.256 3.786 1.0 --target 18.93 1.26 1.5 --focal 14 --dome 0 --sun 0 \
     --sphere-light 11 3 5 45000 15 2 5 45000 13 6 5 45000 --patches 320 200 150 200 320 420 500 420
