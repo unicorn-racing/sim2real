@@ -1,0 +1,9 @@
+{"note": "plain epoxy floor in the bag's camera frames (5 s apart, full resolution, bag_frames.py --every-s 5 --scale 1.0)",
+ "tile_m": 4.0,
+ "crops": [
+  {"frame": "f_065.25.jpg", "box": [0, 720, 420, 420]},
+  {"frame": "f_010.04.jpg", "box": [150, 860, 320, 320]},
+  {"frame": "f_200.72.jpg", "box": [0, 520, 480, 480]},
+  {"frame": "f_025.09.jpg", "box": [0, 0, 380, 380]},
+  {"frame": "f_065.25.jpg", "box": [420, 900, 260, 260]}
+ ]}
