@@ -1,4 +1,54 @@
-# sim2real (비공개 연구 도구)
+<!-- ur-header:start -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-light.png" alt="UNICORN Racing" width="150">
+  </picture>
+</p>
+
+<h1 align="center">sim2real</h1>
+
+<p align="center"><b>Fitting the simulator to the real car: system identification, validation, and the hall twin pipeline</b></p>
+
+<p align="center">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A?style=flat-square">
+  <img alt="python: 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="PyTorch: fit" src="https://img.shields.io/badge/PyTorch-fit-EE4C2C?style=flat-square&logo=pytorch&logoColor=white">
+  <img alt="status: research tools" src="https://img.shields.io/badge/status-research%20tools-FFD166?style=flat-square">
+</p>
+
+<p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <b>sim2real</b> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
+
+<p align="center">
+  <img src="docs/img/sysid.gif" alt="real car vs simulator models" width="100%">
+</p>
+
+<p align="center"><sub>black: the real car. Coloured: simulator models restarted from the measured state every 2 s. The fitted Pacejka models follow it; the old model does not.</sub></p>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**📈 System identification**<br>
+Tire, drivetrain and steering models fitted to real driving (command → motion).
+
+</td>
+<td width="33%" valign="top">
+
+**🎯 Same ruler**<br>
+Every simulator backend is scored against the real car with the same commands and initial state.
+
+</td>
+<td width="33%" valign="top">
+
+**🎥 Video → twin**<br>
+Lidar map + phone video → the hall's geometry and textures (Blender, COLMAP).
+
+</td>
+</tr>
+</table>
+
+<!-- ur-header:end -->
 
 시뮬레이터(`sim`)를 실차에 맞추는 데 쓴 도구 모음이다. 시뮬레이터를 돌리는 데는 필요 없다. 데이터는 들어 있지 않다.
 버전 0.1.1-beta (0.1.0-beta 때 연구실 원래 저장소에서 나눔, 옛 이력은 그 저장소에 있다; `CHANGELOG.md`).
