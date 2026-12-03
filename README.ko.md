@@ -17,6 +17,8 @@
   <img alt="status: research tools" src="https://img.shields.io/badge/status-research%20tools-FFD166?style=flat-square">
 </p>
 
+<p align="center"><a href="README.md">English</a> · <b>한국어</b></p>
+
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <b>sim2real</b> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
 
 <p align="center">
@@ -50,7 +52,6 @@ Lidar map + phone video → the hall's geometry and textures (Blender, COLMAP).
 
 <!-- ur-header:end -->
 
-[English](README.md) · **한국어**
 
 시뮬레이터(`sim`)를 실차에 맞추는 데 쓴 도구 모음이다. 시뮬레이터를 돌리는 데는 필요 없다. 데이터는 들어 있지 않다.
 버전 0.1.1-beta (0.1.0-beta 때 연구실 원래 저장소에서 나눔, 옛 이력은 그 저장소에 있다; `CHANGELOG.md`).

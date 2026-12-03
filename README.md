@@ -17,6 +17,8 @@
   <img alt="status: research tools" src="https://img.shields.io/badge/status-research%20tools-FFD166?style=flat-square">
 </p>
 
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
+
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <b>sim2real</b> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
 
 <p align="center">
@@ -50,7 +52,6 @@ Lidar map + phone video → the hall's geometry and textures (Blender, COLMAP).
 
 <!-- ur-header:end -->
 
-**English** · [한국어](README.ko.md)
 
 Tools used to fit the simulator (`sim`) to the real car. You do not need them to run the simulator. No data is included.
 Version 0.1.1-beta (split from the lab's original repository at 0.1.0-beta; the old history is in that repository; `CHANGELOG.md`).
