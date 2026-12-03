@@ -50,46 +50,67 @@ Lidar map + phone video → the hall's geometry and textures (Blender, COLMAP).
 
 <!-- ur-header:end -->
 
-시뮬레이터(`sim`)를 실차에 맞추는 데 쓴 도구 모음이다. 시뮬레이터를 돌리는 데는 필요 없다. 데이터는 들어 있지 않다.
-버전 0.1.1-beta (0.1.0-beta 때 연구실 원래 저장소에서 나눔, 옛 이력은 그 저장소에 있다; `CHANGELOG.md`).
+**English** · [한국어](README.ko.md)
 
-| 폴더 | 내용 |
+Tools used to fit the simulator (`sim`) to the real car. You do not need them to run the simulator. No data is included.
+Version 0.1.1-beta (split from the lab's original repository at 0.1.0-beta; the old history is in that repository; `CHANGELOG.md`).
+
+| Folder | Contents |
 |---|---|
-| `sysid/` | 실차 기록(명령 → 움직임)으로 차량 모델을 맞추는 코드와 결과(`sysid/out/`). 결과 `vehicle_params*.yaml`은 `python sysid/publish_params.py <sim>`으로 `sim`의 `unicorn_sim/params/`에 낸다(`--check`로 같은지 확인) |
-| `scripts/validate/` | 검증 하니스: 같은 명령·같은 초기 상태로 시뮬레이터 백엔드(numpy 모델, PhysX, O3)를 실차와 같은 자로 채점 |
-| `scripts/closedloop/` | 홀에서 스택과 닫힌 고리로 돌린 결과를 실차와 비교 |
-| `scripts/sensors/` | 실차 bag에서 센서 높이·장착 각·바닥 반사를 뽑는 도구 |
-| `scripts/scene/`, `scripts/video/`, `blender/` | 라이다 지도와 폰 영상으로 홀 트윈을 만드는 파이프라인 (Blender, COLMAP) |
-| `scripts/slip/`, `compare_scan_real.py`, `fit_floor_returns.py`, `check_steer_zero.py`, `check_sensor_frames.py` | 미끄럼·스캔·조향 0점·센서 좌표계 점검 |
-| `docs/validation.md`, `docs/video_pipeline.md` | 방법과 결과 기록 |
+| `sysid/` | Code that fits the vehicle models to real-car records (command → motion), and its results (`sysid/out/`). The resulting `vehicle_params*.yaml` are published to `sim`'s `unicorn_sim/params/` with `python sysid/publish_params.py <sim>` (`--check` checks that they are the same) |
+| `scripts/validate/` | Validation harness: scores the simulator backends (numpy model, PhysX, O3) against the real car with the same ruler, using the same commands and the same initial state |
+| `scripts/closedloop/` | Compares runs in the hall, closed-loop with the stack, against the real car |
+| `scripts/sensors/` | Tools that extract sensor height, mounting angle and floor returns from real-car bags |
+| `scripts/scene/`, `scripts/video/`, `blender/` | Pipeline that builds the hall twin from the lidar map and phone video (Blender, COLMAP) |
+| `scripts/slip/`, `compare_scan_real.py`, `fit_floor_returns.py`, `check_steer_zero.py`, `check_sensor_frames.py` | Checks of slip, scans, steering zero and sensor frames |
+| `docs/validation.md`, `docs/video_pipeline.md` | Records of the methods and results |
 
-## 결과 폴더 (`SIM2REAL_RESULTS`)
+## Result folders (`SIM2REAL_RESULTS`)
 
-git에 없는 파일(이전 실행의 결과 폴더, 맞춘 모델, 준비한 데이터)은 두 폴더에서 찾는다. 환경 변수가 먼저, 없으면 설정 파일
-(`$SIM2REAL_CONFIG`, 없으면 `~/.config/sim2real/paths.env`), 없으면 기본값이다. 설정 파일 형식은 `paths.env.example`
-(`KEY=VALUE`, 셸에서 `source`해도 된다). 코드는 `s2r_paths.py`.
+Files that are not in git (result folders of earlier runs, fitted models, prepared data) are looked up in two folders. The
+environment variable comes first; if it is not set, the config file (`$SIM2REAL_CONFIG`, or else `~/.config/sim2real/paths.env`);
+if that is missing, the default. The config file format is `paths.env.example` (`KEY=VALUE`; you can also `source` it in a
+shell). The code is `s2r_paths.py`.
 
-| 변수 | 내용 | 기본값 |
+| Variable | Contents | Default |
 |---|---|---|
-| `SIM2REAL_RESULTS` | 이 프로젝트의 날짜별 결과 폴더(`<YYYY-MM-DD>-<이름>/`) | `~/sim2real_results` |
-| `SIM2REAL_LOC_RESULTS` | 2D 위치 추정 작업의 결과 폴더(실내 지도 `2026-11-14-real-room-map/numbers.json`) | `~/localization_results` |
-| `SIM2REAL_PREP` | 다른 작업 사본의 `sysid/out/prep` (검증 하니스) | 없음 |
+| `SIM2REAL_RESULTS` | This project's dated result folders (`<YYYY-MM-DD>-<name>/`) | `~/sim2real_results` |
+| `SIM2REAL_LOC_RESULTS` | Result folders of the 2D localization work (indoor map `2026-11-14-real-room-map/numbers.json`) | `~/localization_results` |
+| `SIM2REAL_PREP` | `sysid/out/prep` of another checkout (validation harness) | none |
 
 ```bash
-mkdir -p ~/.config/sim2real && cp paths.env.example ~/.config/sim2real/paths.env   # 고쳐 쓴다
-export SIM2REAL_RESULTS=/data/sim2real_results                                      # 또는 한 번만 바꿀 때
+mkdir -p ~/.config/sim2real && cp paths.env.example ~/.config/sim2real/paths.env   # then edit it
+export SIM2REAL_RESULTS=/data/sim2real_results                                      # or, to change it just once
 ```
 
-문서의 명령 예(`R=$SIM2REAL_RESULTS/...`)는 이 변수가 셸에 있다고 본다(`source ~/.config/sim2real/paths.env`). yaml 파일
-(`sysid/out/vehicle_params_v2.yaml`의 출처 칸, `scripts/validate/sessions/*.yaml`의 `prep`)은 `${SIM2REAL_RESULTS}/<폴더>`로 적는다.
+The command examples in the docs (`R=$SIM2REAL_RESULTS/...`) assume this variable is in the shell
+(`source ~/.config/sim2real/paths.env`). YAML files (the provenance fields of `sysid/out/vehicle_params_v2.yaml`, `prep` in
+`scripts/validate/sessions/*.yaml`) write it as `${SIM2REAL_RESULTS}/<folder>`.
 
-## 의존성
+## Install and run
 
-- `sim` (패키지 `unicorn_sim`: RacingSim, 차·센서 설정, 단일 트랙 모델, O3 타이어 모듈, 홀·덕트 월드)과 그 에셋 묶음(`sim-assets`). `sim`의 `install.sh`로 만든 환경에서 돌린다
-- 맞춤 코드는 PyTorch 환경, 영상 파이프라인은 Blender 5.2와 COLMAP 환경을 따로 쓴다
-- 실차 데이터(ROS 1 bag, 변환한 npz)는 연구실 서버에만 있다
+### With an agent
 
-## 주의 (공개 전에 정리할 것)
+Paste this into a coding agent (Claude Code, Codex, Gemini CLI, ...):
 
-- 스크립트의 기본 데이터 위치는 사용자 폴더 기준(`~`, `os.path.expanduser`)이다. 실차 데이터(`~/Dataset/...`, `~/imu_odometry/...`)는 들어 있지 않으니 자기 위치에 맞게 옵션으로 준다. 비공개 저장소로만 둔다.
-- 단일 트랙 모델은 `sim`의 `unicorn_sim/sim/single_track_model.py` 하나뿐이다. `sysid/single_track_model.py`는 그것을 다시 내보낸다.
+```text
+Clone https://github.com/unicorn-racing/sim2real, read README.md, and set it up on this machine following "Install and run → By hand".
+Also create ~/.config/sim2real/paths.env as described in "Result folders (SIM2REAL_RESULTS)".
+Then check it with: python sysid/publish_params.py <path to your sim checkout> --check
+Ask before using sudo.
+```
+
+The agent gets `sim` and `sim-assets`, builds the environment with `sim`'s `install.sh`, creates the result-folder config file,
+and runs the check. The check prints `same` or `DIFFERENT` for each of the two `vehicle_params*.yaml` files. All should be `same`.
+The real-car data is only on the lab server, so the agent cannot fetch it.
+
+### By hand
+
+- `sim` (package `unicorn_sim`: RacingSim, car and sensor configs, single-track model, O3 tire module, hall and duct worlds) and its asset bundle (`sim-assets`). Run in the environment built by `sim`'s `install.sh`
+- The fitting code uses a PyTorch environment; the video pipeline uses a separate Blender 5.2 and COLMAP environment
+- The real-car data (ROS 1 bags, converted npz) is only on the lab server
+
+## Notes (to clean up before publishing)
+
+- The scripts' default data locations are relative to the user folder (`~`, `os.path.expanduser`). Real-car data (`~/Dataset/...`, `~/imu_odometry/...`) is not included; pass your own locations as options. Keep this as a private repository only.
+- The single-track model exists only once, in `sim`'s `unicorn_sim/sim/single_track_model.py`. `sysid/single_track_model.py` re-exports it.
