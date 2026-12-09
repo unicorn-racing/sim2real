@@ -6,7 +6,7 @@
     OMNI_KIT_ACCEPT_EULA=YES python scripts/validate/run_validate.py --backend single_track --out RESULTS/single_track
     OMNI_KIT_ACCEPT_EULA=YES python scripts/validate/run_validate.py --backend physx --suspension stock --out RESULTS/physx_stock
 
-Isaac backends run with the hmclab62 python; the numpy backend with any python that has numpy + pyyaml (+ matplotlib for
+Isaac backends run with the python of the racing-sim env (sim/install.sh); the numpy backend with any python that has numpy + pyyaml (+ matplotlib for
 the figures). Writes into --out: scores.json, table.md, windows.npz (per-window errors, for diff.py), paths_<protocol>.npz
 (the reset replays' IMU paths), fig_tires_<protocol>.png, fig_overlay_<protocol>.png, run.log is the caller's.
 

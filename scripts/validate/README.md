@@ -21,11 +21,11 @@ sysid와 똑같은 방식으로 점수를 낸다. 방법, 정의, 첫 점수표,
 ```bash
 cd <repo>
 # 맞춘 numpy 모델 (Isaac 없음, 수 초)
-~/miniforge3/envs/hmclab62/bin/python -B scripts/validate/run_validate.py --backend numpy --out OUT/numpy
+~/miniforge3/envs/racing-sim/bin/python -B scripts/validate/run_validate.py --backend numpy --out OUT/numpy
 # RacingSim single_track, physx (Isaac; 한 번에 Isaac 하나, 시작 전에 GPU 남은 메모리 6 GB 이상을 스스로 확인)
 export OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH=<repo>:$PYTHONPATH     # worktree에서는 PYTHONPATH로 자기 사본을 먼저
 systemd-run --user --scope -p MemoryMax=24G -p MemorySwapMax=0 \
-  ~/miniforge3/envs/hmclab62/bin/python -B scripts/validate/run_validate.py --backend physx --suspension real \
+  ~/miniforge3/envs/racing-sim/bin/python -B scripts/validate/run_validate.py --backend physx --suspension real \
   --device cuda:0 --num-envs 256 --out OUT/physx_real_gpu
 # 두 결과의 차
 python -B scripts/validate/diff.py OUT/physx_stock_gpu OUT/physx_real_gpu

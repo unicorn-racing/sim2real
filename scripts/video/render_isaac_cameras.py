@@ -1,6 +1,6 @@
 """Isaac Sim 6.2 RTX renders of a hall USD from video camera poses (pinhole K, OpenCV pose in F), linear HDR out.
 
-    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/hmclab62/bin/python scripts/video/render_isaac_cameras.py \
+    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/racing-sim/bin/python scripts/video/render_isaac_cameras.py \
         --usd <hall.usda> --cameras <cameras_F.json> --names <names.txt> --out <dir> \
         [--size 360 640] [--params <lookdev.json>] [--subframes 16]
 
