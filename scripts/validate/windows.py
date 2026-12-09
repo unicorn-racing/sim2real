@@ -41,7 +41,11 @@ import common as C  # noqa: E402  (sysid/common.py: run lists, split, run classe
 
 PARAMS_FILE = os.path.join(SYSID, "out", "vehicle_params.yaml")
 METRICS_FILE = os.path.join(SYSID, "out", "metrics.json")
-MAIN_PREP = os.environ.get("SIM2REAL_PREP", "")   # another checkout's sysid/out/prep (prep is not in git); "" = none
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+import s2r_paths  # noqa: E402
+
+MAIN_PREP = s2r_paths.optional("SIM2REAL_PREP")   # another checkout's sysid/out/prep (prep is not in git); "" = none
 MIN_SPEED = 0.3
 DT200 = 0.005
 HIST_S = 1.0

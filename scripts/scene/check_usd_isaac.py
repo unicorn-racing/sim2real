@@ -1,6 +1,6 @@
 """Open a Blender-exported USD headless in Isaac Sim 6.2 and check units, axis, size, textures, materials.
 
-    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/hmclab62/bin/python scripts/scene/check_usd_isaac.py \
+    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/racing-sim/bin/python scripts/scene/check_usd_isaac.py \
         --usd <file.usda> [--size 1 1 1] [--render out.png] [--json out.json]
 
 Checks (each printed as [OK]/[FAIL]):

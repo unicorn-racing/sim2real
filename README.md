@@ -15,7 +15,7 @@
 
 ## 결과 폴더 (`SIM2REAL_RESULTS`)
 
-git에 없는 파일(이전 실행의 결과 폴더, 맞춘 모델, 준비한 데이터)은 두 폴더에서 찾는다. 환경 변수가 먼저, 없으면 설정 파일
+git에 없는 파일(이전 실행의 결과 폴더, 맞춘 모델, 준비한 데이터)은 아래 세 폴더에서 찾는다. 환경 변수가 먼저, 없으면 설정 파일
 (`$SIM2REAL_CONFIG`, 없으면 `~/.config/sim2real/paths.env`), 없으면 기본값이다. 설정 파일 형식은 `paths.env.example`
 (`KEY=VALUE`, 셸에서 `source`해도 된다). 코드는 `s2r_paths.py`.
 
@@ -23,7 +23,7 @@ git에 없는 파일(이전 실행의 결과 폴더, 맞춘 모델, 준비한 �
 |---|---|---|
 | `SIM2REAL_RESULTS` | 이 프로젝트의 날짜별 결과 폴더(`<YYYY-MM-DD>-<이름>/`) | `~/sim2real_results` |
 | `SIM2REAL_LOC_RESULTS` | 2D 위치 추정 작업의 결과 폴더(실내 지도 `2026-11-14-real-room-map/numbers.json`) | `~/localization_results` |
-| `SIM2REAL_PREP` | 다른 작업 사본의 `sysid/out/prep` (검증 하니스) | 없음 |
+| `SIM2REAL_PREP` | 이 사본에 `sysid/out/prep`이 없을 때 쓰는 준비한 주행(검증 하니스) | 없음 |
 
 ```bash
 mkdir -p ~/.config/sim2real && cp paths.env.example ~/.config/sim2real/paths.env   # 고쳐 쓴다

@@ -1,6 +1,6 @@
 """Isaac Sim 6.2 RTX stills of hall USDs from the same viewpoints at car height, side by side.
 
-    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/hmclab62/bin/python scripts/scene/render_hall_views.py \
+    OMNI_KIT_ACCEPT_EULA=YES ~/miniforge3/envs/racing-sim/bin/python scripts/scene/render_hall_views.py \
         --usd v0=<room_v0.usda> v1-flat=<hall_v1_flat.usda> v1-as-mapped=<hall_v1_mapped.usda> \
         --layout <hall_v1_layout.json> --out <dir> [--grid <grid.png>] [--grid-width 1400]
 
