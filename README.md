@@ -19,7 +19,7 @@
 
 <p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
 
-<p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim-isaac">sim-isaac</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <b>sim2real</b> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
+<p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/ur-isaac">ur-isaac</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <b>sim2real</b> · <a href="https://github.com/unicorn-racing/docs">docs</a></sub></p>
 
 <p align="center">
   <img src="docs/img/sysid.gif" alt="real car vs simulator models" width="100%">
