@@ -1,5 +1,6 @@
 __pycache__/
 *.egg-info/
 racing-sim-runs/
+ur-isaac-runs/
 build/
 dist/

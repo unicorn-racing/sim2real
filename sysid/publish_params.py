@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish the fitted vehicle parameters to the simulator, or check that it has the current ones.
 
-    python sysid/publish_params.py <sim checkout>            # copy out/vehicle_params*.yaml -> <sim>/unicorn_sim/params/
+    python sysid/publish_params.py <sim checkout>            # copy out/vehicle_params*.yaml -> <sim>/ur_isaac/params/
     python sysid/publish_params.py <sim checkout> --check    # exit 1 if the simulator's copies differ
 
 sysid/out/ holds the fit outputs (their provenance fields name result folders as ``${SIM2REAL_RESULTS}/<folder>``, s2r_paths.py);
@@ -28,7 +28,7 @@ def main() -> int:
     ap.add_argument("sim", help="checkout of the sim repo")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    dst_dir = os.path.join(a.sim, "unicorn_sim", "params")
+    dst_dir = os.path.join(a.sim, "ur_isaac", "params")
     bad = 0
     for name in FILES:
         src = published(open(os.path.join(HERE, "out", name)).read())

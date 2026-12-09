@@ -62,8 +62,8 @@ def main():
     with launch_simulation(sim_cfg, args):
         sim = sim_utils.SimulationContext(sim_cfg)
         import torch
-        from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
-        from unicorn_sim.sim.steer_actuator import SteerActuator, fitted_servo
+        from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
+        from ur_isaac.sim.steer_actuator import SteerActuator, fitted_servo
         extra = dict(steer_actuator=args.steer_actuator, steer_actuator_options=kv(args.steer_options)) if args.steer_actuator else {}
         cfg = RacingSimCfg(map_yaml="", sensors=(), num_envs=n, dynamics="physx", suspension=args.suspension, tire_model=args.tire_model,
                            tire_options=kv(args.tire_options), vehicle_cfg_overrides=kv(args.vehicle_overrides), spawn_spacing=10.0, **extra)

@@ -26,7 +26,7 @@ COLMAP 4.2.1과 미리 빌드한 gsplat wheel은 한 환경에 함께 들지 않
 | `hall_v1_layout.py` | `rsim` | `scene_spec.json` + pcd → `hall_v1_layout.json`(홀 v1을 만드는 수: 직각 외곽의 벽선, 벽 기울기, 커튼 단면·기울기·아래 끝, 커튼 뒤 기둥, 패널, 바닥·천장 높이장, 남길 물체). 외곽의 모양(변의 순서)은 손으로 적고 변의 위치는 점에서 잼. 약 4 s, 최대 RSS 0.43 GB |
 | `render_hall_views.py` | `racing-sim` (GPU) | 홀 USD 여럿을 같은 차 높이 시점에서 RTX 렌더, 한 장으로 모음(조명 없는 USD는 첫 v1의 조명을 빌림) |
 | `make_side_by_side_gif.py` | `rsim` | `drive_hall_demo.py` 프레임 폴더 둘을 나란히 한 GIF로 |
-| `drive_hall_demo.py` | `racing-sim` (GPU) | `RacingSim`(physx, 지도 없음) + `unicorn_sim.worlds.hall.spawn_hall`로 홀에서 11-11 GT 경로를 pure pursuit로 따라가며 따라가는 카메라 프레임. `racing_sim.py`는 고치지 않음. 이 설정에서 관절 차의 메시가 RTX 카메라에 그려지지 않아(2026-11-23) 물리 없는 차 USD 사본을 링크마다 시뮬레이션 자세에 놓아 그림. `--straight`는 벽 충돌 확인 |
+| `drive_hall_demo.py` | `racing-sim` (GPU) | `RacingSim`(physx, 지도 없음) + `ur_isaac.worlds.hall.spawn_hall`로 홀에서 11-11 GT 경로를 pure pursuit로 따라가며 따라가는 카메라 프레임. `racing_sim.py`는 고치지 않음. 이 설정에서 관절 차의 메시가 RTX 카메라에 그려지지 않아(2026-11-23) 물리 없는 차 USD 사본을 링크마다 시뮬레이션 자세에 놓아 그림. `--straight`는 벽 충돌 확인 |
 | `scan_vs_hall.py` | `rsim` (+ `scripts/compare_scan_real.py`) | 실차 Hokuyo 스캔과 같은 자세(GLIM GT, 빔마다 시각)에서 홀 메시에 쏜 광선(open3d)의 빔별 비교, 표와 위에서 본 GIF |
 | `hall_cloud_distance.py` | `rsim` | pcd 점 → 홀 메시 거리(높이 띠별) |
 

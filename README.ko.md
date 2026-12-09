@@ -58,7 +58,7 @@ Lidar map + phone video → the hall's geometry and textures (Blender, COLMAP).
 
 | 폴더 | 내용 |
 |---|---|
-| `sysid/` | 실차 기록(명령 → 움직임)으로 차량 모델을 맞추는 코드와 결과(`sysid/out/`). 결과 `vehicle_params*.yaml`은 `python sysid/publish_params.py <sim>`으로 `sim`의 `unicorn_sim/params/`에 낸다(`--check`로 같은지 확인) |
+| `sysid/` | 실차 기록(명령 → 움직임)으로 차량 모델을 맞추는 코드와 결과(`sysid/out/`). 결과 `vehicle_params*.yaml`은 `python sysid/publish_params.py <sim>`으로 `sim`의 `ur_isaac/params/`에 낸다(`--check`로 같은지 확인) |
 | `scripts/validate/` | 검증 하니스: 같은 명령·같은 초기 상태로 시뮬레이터 백엔드(numpy 모델, PhysX, O3)를 실차와 같은 자로 채점 |
 | `scripts/closedloop/` | 홀에서 스택과 닫힌 고리로 돌린 결과를 실차와 비교 |
 | `scripts/sensors/` | 실차 bag에서 센서 높이·장착 각·바닥 반사를 뽑는 도구 |
@@ -88,6 +88,8 @@ export SIM2REAL_RESULTS=/data/sim2real_results                                  
 
 ## 설치와 실행
 
+UR-Isaac(저장소 `ur-isaac`, 옛 `sim`) **0.2.0 이상**이 필요하다: 스크립트가 `ur_isaac`을 불러온다. 옛 설치의 conda 환경(`racing-sim`)은 그대로 쓴다.
+
 ### 에이전트로
 
 코딩 에이전트(Claude Code, Codex, Gemini CLI 등)에 아래를 붙여 넣는다.
@@ -104,11 +106,11 @@ https://github.com/unicorn-racing/sim2real 을 받아 README.ko.md를 읽고, "�
 
 ### 직접
 
-- `sim` (패키지 `unicorn_sim`: RacingSim, 차·센서 설정, 단일 트랙 모델, O3 타이어 모듈, 홀·덕트 월드)과 그 에셋 묶음(`sim-assets`). `sim`의 `install.sh`로 만든 환경에서 돌린다
+- `sim` (패키지 `ur_isaac`: RacingSim, 차·센서 설정, 단일 트랙 모델, O3 타이어 모듈, 홀·덕트 월드)과 그 에셋 묶음(`sim-assets`). `sim`의 `install.sh`로 만든 환경에서 돌린다
 - 맞춤 코드는 PyTorch 환경, 영상 파이프라인은 Blender 5.2와 COLMAP 환경을 따로 쓴다
 - 실차 데이터(ROS 1 bag, 변환한 npz)는 연구실 서버에만 있다
 
 ## 주의 (공개 전에 정리할 것)
 
 - 스크립트의 기본 데이터 위치는 사용자 폴더 기준(`~`, `os.path.expanduser`)이다. 실차 데이터(`~/Dataset/...`, `~/imu_odometry/...`)는 들어 있지 않으니 자기 위치에 맞게 옵션으로 준다. 비공개 저장소로만 둔다.
-- 단일 트랙 모델은 `sim`의 `unicorn_sim/sim/single_track_model.py` 하나뿐이다. `sysid/single_track_model.py`는 그것을 다시 내보낸다.
+- 단일 트랙 모델은 `sim`의 `ur_isaac/sim/single_track_model.py` 하나뿐이다. `sysid/single_track_model.py`는 그것을 다시 내보낸다.

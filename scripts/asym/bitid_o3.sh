@@ -9,7 +9,8 @@ set -euo pipefail
 OUT=$(realpath -m "${1:?out}"); mkdir -p "$OUT"
 SIM=${SIM:?SIM checkout}
 PY=${PY:-$(command -v python)}
-export OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH="$SIM${PYTHONPATH:+:$PYTHONPATH}" RACING_SIM_ASSETS=${RACING_SIM_ASSETS:?RACING_SIM_ASSETS (sim asset folder)}
+export OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH="$SIM${PYTHONPATH:+:$PYTHONPATH}" UR_ISAAC_ASSETS=${UR_ISAAC_ASSETS:-${RACING_SIM_ASSETS:?UR_ISAAC_ASSETS (sim asset folder)}}
+export RACING_SIM_ASSETS=$UR_ISAAC_ASSETS     # the name before UR-Isaac 0.2, for older sim checkouts
 for v in none F pacejka; do
   case $v in none) X=();; F) X=(--o3 F);; pacejka) X=(--tire-model pacejka);; esac
   systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 "$PY" -B "$SIM/scripts/ros2_sim.py" --track hall_oval_v1 \

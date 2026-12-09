@@ -133,7 +133,7 @@ def stage_geometry() -> None:
     import torch
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.vehicles import UNICORN_5 as car
+    from ur_isaac.vehicles import UNICORN_5 as car
 
     pitch = car.LIVOX_PITCH_DEG if args.mid360_pitch_deg is None else float(args.mid360_pitch_deg)
     if args.mid360_pitch_deg is not None:
@@ -154,7 +154,7 @@ def stage_geometry() -> None:
                 px, py = x + c * fx - s * fy, y + s * fx + c * fy
                 assert ROOM[0] + 0.2 < px < ROOM[1] - 0.2 and ROOM[2] + 0.2 < py < ROOM[3] - 0.2, (x, y, yaw)
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
 
     folder = tempfile.mkdtemp(prefix="room_map_")
     sim_cfg = sim_utils.SimulationCfg(dt=0.005, device=args.device, physics=PhysxCfg())
@@ -397,7 +397,7 @@ def stage_digest() -> None:
     import isaaclab.sim as sim_utils
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
 
     with open(os.path.join(os.path.dirname(os.path.abspath(args.map)), "global_waypoints.json")) as f:
         data = json.load(f)

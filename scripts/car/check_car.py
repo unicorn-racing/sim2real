@@ -33,7 +33,7 @@ def main():
     import isaaclab.sim as sim_utils
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg, _torch
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg, _torch
 
     os.makedirs(args.out, exist_ok=True)
     cfg = sim_utils.SimulationCfg(dt=0.005, device=args.device, physics=PhysxCfg())

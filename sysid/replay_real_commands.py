@@ -3,7 +3,7 @@
     cd sysid && ~/miniforge3/envs/imuchal/bin/python replay_real_commands.py [--out DIR]
 
 Question: how close is `SingleTrackModel` with out/vehicle_params.yaml (what the racing simulator steps every 5 ms,
-unicorn_sim/sim/single_track.py) to the real car when it gets the car's own commands, and how much does the
+ur_isaac/sim/single_track.py) to the real car when it gets the car's own commands, and how much does the
 run-to-run steering zero (play in the steering linkage) matter?
 
 1. Replay. Held-out runs (index >= 2, `common.split_runs`; `damaged_*` never used). The recorded `cmd_erpm` and `servo`
