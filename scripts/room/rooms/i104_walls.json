@@ -1,0 +1,9 @@
+{"room": "I104 (HMCL lab room 104), map MID360_See3CAM hmcl104_1126_1 (2026-11-26), room_frame.py coordinates",
+ "walls": [
+  {"name": "S",     "axis": "y", "side": "min", "range": [-3.6, 8.6],   "band": [-18.3, -16.6]},
+  {"name": "E",     "axis": "x", "side": "max", "range": [-17.3, 4.0],  "band": [8.2, 9.8]},
+  {"name": "NOTCH", "axis": "y", "side": "max", "range": [5.8, 8.9],    "band": [3.6, 5.0]},
+  {"name": "EN",    "axis": "x", "side": "max", "range": [4.6, 11.4],   "band": [4.9, 6.2]},
+  {"name": "N",     "axis": "y", "side": "max", "range": [-3.0, 5.2],   "band": [11.2, 12.6]},
+  {"name": "W",     "axis": "x", "side": "min", "range": [-17.3, 11.5], "band": [-4.8, -2.6]}
+ ]}

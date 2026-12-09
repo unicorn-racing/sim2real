@@ -1,0 +1,306 @@
+{
+ "room": "I104 (hmcl104_1126_1 map, room frame of room_shell.py)",
+ "note": "Rough boxes [x0, x1, y0, y1] (m) read off the p90 height map, kinds from the bag's camera frames (f_<t>.jpg = frame at t s). room_objects_fit.py fits each to the cloud. The walk covered y > -3 m: objects south of that were seen from 5 m and more, partly hidden by the desks (lower parts not seen: modelled from the floor).",
+ "exclude": [
+  {
+   "why": "a person walking through the map (diagonal strip, points at 0.5-1.7 m)",
+   "poly": [
+    [
+     -1.9,
+     7.45
+    ],
+    [
+     -1.5,
+     6.75
+    ],
+    [
+     3.2,
+     3.9
+    ],
+    [
+     3.25,
+     4.45
+    ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "enclosure_nw",
+   "kind": "unit",
+   "box": [
+    -3.4,
+    -1.2,
+    3.5,
+    5.25
+   ],
+   "frames": [],
+   "note": "closed block 2.1 x 1.7 m, 2.45 m, a band at 1.3-1.6 m; what it is not seen in the frames"
+  },
+  {
+   "name": "desks_w_north",
+   "kind": "desk_block",
+   "box": [
+    -3.3,
+    0.3,
+    1.0,
+    3.05
+   ],
+   "frames": [
+    "f_130.23"
+   ],
+   "note": "desks with monitors and chairs"
+  },
+  {
+   "name": "desks_w_south",
+   "kind": "desk_block",
+   "box": [
+    -3.3,
+    0.3,
+    -2.3,
+    0.95
+   ],
+   "frames": [
+    "f_130.23",
+    "f_140.23"
+   ]
+  },
+  {
+   "name": "desks_centre",
+   "kind": "desk_block",
+   "box": [
+    0.45,
+    7.05,
+    -4.15,
+    -2.5
+   ],
+   "frames": [
+    "f_110.19",
+    "f_120.21"
+   ],
+   "note": "double row; the column at x 4.85-5.79 stands in it"
+  },
+  {
+   "name": "partition_centre",
+   "kind": "partition",
+   "box": [
+    0.3,
+    1.6,
+    -3.6,
+    -3.25
+   ],
+   "note": "thin panel 1.8 m tall at the west end of the centre desks"
+  },
+  {
+   "name": "desks_south",
+   "kind": "desk_block",
+   "box": [
+    0.75,
+    4.7,
+    -9.7,
+    -6.9
+   ],
+   "note": "seen from the north only, with partitions 1.3-1.5 m"
+  },
+  {
+   "name": "shelf_south_long",
+   "kind": "shelf",
+   "box": [
+    -0.85,
+    4.2,
+    -11.5,
+    -10.75
+   ],
+   "note": "points at 1.2-2.1 m only (hidden below by the south desks): shelves from the floor assumed"
+  },
+  {
+   "name": "shelf_south_arm",
+   "kind": "shelf",
+   "box": [
+    -1.35,
+    -0.85,
+    -11.5,
+    -9.55
+   ]
+  },
+  {
+   "name": "unit_sw",
+   "kind": "unit",
+   "box": [
+    -3.2,
+    -1.1,
+    -10.45,
+    -9.35
+   ],
+   "note": "block at 1.0-2.5 m by the west-wall column, lower part hidden"
+  },
+  {
+   "name": "cabinets_east",
+   "kind": "cabinet",
+   "box": [
+    8.1,
+    9.05,
+    -6.45,
+    -1.75
+   ],
+   "frames": [
+    "f_090.16",
+    "f_100.18"
+   ],
+   "note": "tall cabinets / machine along the east wall, 2.0-2.4 m"
+  },
+  {
+   "name": "cabinet_east_low",
+   "kind": "cabinet",
+   "box": [
+    8.25,
+    9.05,
+    -1.75,
+    -0.95
+   ],
+   "frames": [
+    "f_090.16"
+   ]
+  },
+  {
+   "name": "shelf_east_north",
+   "kind": "shelf",
+   "box": [
+    7.95,
+    9.05,
+    -0.3,
+    1.1
+   ],
+   "frames": [
+    "f_080.14"
+   ],
+   "note": "stepped shelf with boxes"
+  },
+  {
+   "name": "shelf_east_south",
+   "kind": "shelf",
+   "box": [
+    8.4,
+    9.05,
+    -10.6,
+    -7.8
+   ],
+   "note": "open shelving, levels in the side view"
+  },
+  {
+   "name": "cabinet_ne",
+   "kind": "cabinet",
+   "box": [
+    4.75,
+    5.3,
+    6.6,
+    8.25
+   ],
+   "frames": [
+    "f_030.05",
+    "f_050.09",
+    "f_060.11"
+   ],
+   "note": "grey cabinet 1.5 m against the east wall of the north part"
+  },
+  {
+   "name": "boxes_north_a",
+   "kind": "boxes",
+   "box": [
+    0.45,
+    1.55,
+    10.95,
+    11.7
+   ],
+   "frames": [
+    "f_010.02"
+   ]
+  },
+  {
+   "name": "boxes_north_b",
+   "kind": "boxes",
+   "box": [
+    1.5,
+    3.05,
+    10.8,
+    11.7
+   ],
+   "frames": [
+    "f_010.02"
+   ]
+  },
+  {
+   "name": "duct_roll_1",
+   "kind": "duct_roll",
+   "box": [
+    2.9,
+    3.6,
+    10.3,
+    11.0
+   ],
+   "frames": [
+    "f_030.05",
+    "f_050.09"
+   ],
+   "note": "aluminium duct coiled upright"
+  },
+  {
+   "name": "duct_roll_2",
+   "kind": "duct_roll",
+   "box": [
+    3.4,
+    4.05,
+    11.0,
+    11.7
+   ]
+  },
+  {
+   "name": "duct_roll_3",
+   "kind": "duct_roll",
+   "box": [
+    4.0,
+    4.7,
+    11.0,
+    11.7
+   ]
+  },
+  {
+   "name": "south_items_a",
+   "kind": "boxes",
+   "box": [
+    5.55,
+    6.95,
+    -16.5,
+    -15.6
+   ],
+   "note": "along the south wall, seen from 12 m and more (few points): plain boxes"
+  },
+  {
+   "name": "south_items_c",
+   "kind": "boxes",
+   "box": [
+    8.1,
+    9.06,
+    -16.3,
+    -15.5
+   ],
+   "note": "along the south wall, seen from 12 m and more (few points): plain boxes"
+  },
+  {
+   "name": "south_items_d",
+   "kind": "boxes",
+   "box": [
+    6.5,
+    9.06,
+    -17.348,
+    -16.75
+   ],
+   "note": "along the south wall, seen from 12 m and more (few points): plain boxes"
+  }
+ ],
+ "clutter": {
+  "min_area_m2": 0.2,
+  "min_height_m": 0.42,
+  "note": "the rest above 0.42 m (chairs, carts, stacks) as plain boxes when the footprint is >= min_area"
+ }
+}
