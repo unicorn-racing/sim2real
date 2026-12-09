@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real Mid-360 scan angles (all directions, no-return directions interpolated) against the simulator's
-pattern CSV (``<assets>/car/devices/mid360/patterns/mid360-real-centr.csv``, ``unicorn_sim.paths.mid360_pattern_csv``).
+pattern CSV (``<assets>/car/devices/mid360/patterns/mid360-real-centr.csv``, ``ur_isaac.paths.mid360_pattern_csv``).
 
 Elevation (1 deg) and azimuth x elevation (10 x 2 deg) distributions, Jensen-Shannon divergence (base 2)
 for one 0.1 s frame and for 1 s, using ``extract_bags.py``'s pattern file (consecutive frames).
@@ -14,7 +14,7 @@ import os
 
 import numpy as np
 
-from unicorn_sim.paths import mid360_pattern_csv  # noqa: E402
+from ur_isaac.paths import mid360_pattern_csv  # noqa: E402
 
 CSV = mid360_pattern_csv()
 

@@ -31,7 +31,7 @@ from scipy.optimize import minimize
 
 
 def load(name: str):
-    from unicorn_sim.worlds.duct.layout import closed_polyline, load_layout
+    from ur_isaac.worlds.duct.layout import closed_polyline, load_layout
 
     lay = load_layout(name)
     cl = lay.track["centerline"]

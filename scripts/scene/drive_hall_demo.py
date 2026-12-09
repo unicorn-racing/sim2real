@@ -5,7 +5,7 @@
         --spec <scene_spec.json> --run slow_normal_1 --t0 20 --seconds 10 --out <frames_dir>
 
 Scene: ``RacingSim`` (``map_yaml=""``, no sensors, ``dynamics="physx"``) + the hall from
-:func:`unicorn_sim.worlds.hall.spawn_hall` (the RacingSim ground plane deactivated, the car on the hall's
+:func:`ur_isaac.worlds.hall.spawn_hall` (the RacingSim ground plane deactivated, the car on the hall's
 collision meshes); ``racing_sim.py`` is not changed. Path: the GLIM GT of ``--run`` (MicroStrain IMU position,
 ``gt`` of the converted npz) from ``--t0`` for ``--seconds`` + 2 s, moved to the floor frame with
 ``T_floor_from_map`` of scene_spec. The car starts at rest on the path (base frame from the GT pose and the
@@ -50,8 +50,8 @@ import torch  # noqa: E402
 import isaaclab.sim as sim_utils  # noqa: E402
 from isaaclab_physx.physics import PhysxCfg  # noqa: E402
 
-from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg  # noqa: E402
-from unicorn_sim.worlds.hall import floor_height_fn, spawn_hall  # noqa: E402
+from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg  # noqa: E402
+from ur_isaac.worlds.hall import floor_height_fn, spawn_hall  # noqa: E402
 
 RAW = os.path.expanduser("~/imu_odometry/data/real/1111/raw")
 P_BASE_IN_V = np.array([-0.2537, 0.0439])     # base_link in V (x forward), from stream C's IMU chain (estimate)
@@ -149,7 +149,7 @@ def main():
         # lift the car by the floor height at the start (the as-mapped floor is not at z = 0)
         dz = floor(start[0], start[1])
         if abs(dz) > 1e-4:
-            from unicorn_sim.sim.racing_sim import _torch
+            from ur_isaac.sim.racing_sim import _torch
 
             pos = _torch(rs.robot.data.root_link_pos_w).clone()
             quat = _torch(rs.robot.data.root_link_quat_w).clone()
@@ -158,7 +158,7 @@ def main():
                                                   env_ids=torch.arange(1, device=rs.device))
         print(f"[drive] hall {args.hall} ({args.variant}), {n_col} collision meshes, start {start}, floor dz {dz:.3f}", flush=True)
         from pxr import Gf
-        from unicorn_sim.sim.racing_sim import _torch
+        from ur_isaac.sim.racing_sim import _torch
 
         print(f"[drive] visual copy links: {sorted(vis_links)}; sim bodies: {list(rs.robot.body_names)}", flush=True)
         L = 0.344
@@ -228,7 +228,7 @@ def main():
 
 
 def _z(rs):
-    from unicorn_sim.sim.racing_sim import _torch
+    from ur_isaac.sim.racing_sim import _torch
 
     return _torch(rs.robot.data.root_link_pos_w)[0, 2]
 

@@ -28,9 +28,9 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from unicorn_sim import paths
-    from unicorn_sim.preview import hall_slice
-    from unicorn_sim.worlds.duct.layout import closed_polyline, load_layout
+    from ur_isaac import paths
+    from ur_isaac.preview import hall_slice
+    from ur_isaac.worlds.duct.layout import closed_polyline, load_layout
 
     sym = json.load(open(a.symmetry)) if a.symmetry else {}
     hp, _ = hall_slice(paths.hall_raycast_npz("hall_v2"))

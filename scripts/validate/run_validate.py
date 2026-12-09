@@ -67,7 +67,7 @@ def parse():
     p.add_argument("--tire-options", default="", help="physx_tires: tire_forces options as k=v,k=v (e.g. substeps=4,fz_source=contact)")
     p.add_argument("--steer-actuator", default="", help="physx / physx_tires: '' (PhysX steering drive only, default) | fitted (the fitted servo: dead time, lag, rate limit; steer_actuator.py)")
     p.add_argument("--steer-options", default="", help="--steer-actuator options k=v,k=v (delay, lag, rate, stiffness, damping)")
-    p.add_argument("--o3", default="", help="physx_tires: named O3 variant (F = --tire-options substeps=1,diff=offset,fz_source=model,mass_props=fitted --steer-actuator fitted; unicorn_sim/o3_presets.py)")
+    p.add_argument("--o3", default="", help="physx_tires: named O3 variant (F = --tire-options substeps=1,diff=offset,fz_source=model,mass_props=fitted --steer-actuator fitted; ur_isaac/o3_presets.py)")
     p.add_argument("--replay-1115", action="store_true",
                    help="physx: the 2026-11-15 replay exactly (settle 1 s, re-sync, no steering write, static split angle)")
     p.add_argument("--gpu-free-gb", type=float, default=6.0)
@@ -85,7 +85,7 @@ def parse():
         a.settle_s, a.no_resync, a.no_set_steer, a.split_angle = 1.0, False, True, "static"
     if a.o3:
         sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
-        from unicorn_sim.o3_presets import apply_to_args
+        from ur_isaac.o3_presets import apply_to_args
         a.tire_model = ""
         apply_to_args(a, a.o3)
     return a
@@ -303,9 +303,9 @@ def main():
     sim_cfg = sim_utils.SimulationCfg(dt=args.physics_dt, device=args.device, physics=PhysxCfg())
     with launch_simulation(sim_cfg, args):
         sim = sim_utils.SimulationContext(sim_cfg)
-        from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
-        import unicorn_sim
-        meta["unicorn_sim"] = os.path.dirname(unicorn_sim.__file__)
+        from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
+        import ur_isaac
+        meta["ur_isaac"] = os.path.dirname(ur_isaac.__file__)
         friction = tuple(float(v) for v in args.ground_friction.split(","))
         o3 = args.backend == "physx_tires"
         def kvs(text):

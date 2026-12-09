@@ -138,7 +138,7 @@ def o3_traces(args, params, ws, idx_all, finish):
     with launch_simulation(sim_cfg, args):
         sim = sim_utils.SimulationContext(sim_cfg)
         import torch
-        from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
+        from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
         from backend_o3 import O3Backend
         cfg = RacingSimCfg(map_yaml="", sensors=(), num_envs=args.num_envs, dynamics="physx", suspension=args.suspension,
                            chassis=args.chassis, tire_model="pacejka", tire_options=kv(args.tire_options), **kv(args.sim_options))

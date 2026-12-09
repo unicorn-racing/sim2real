@@ -14,7 +14,7 @@ speed, steering angle: `InitBatch.state`) and the recorded commands and measurem
   history with the recorded commands and the measured ERPM; vx, vy, r from the measurement, integrator from the measured
   current, a_lt / a_lat from the measured accelerations. Any dt (10 ms is the fit's step).
 * `SingleTrackBackend`: `RacingSim(dynamics="single_track")`, i.e. the same model as the simulator runs it
-  (`unicorn_sim/sim/single_track.py`, internal step = physics dt, float32 commands through `RacingSim.step`,
+  (`ur_isaac/sim/single_track.py`, internal step = physics dt, float32 commands through `RacingSim.step`,
   pose read back through `RacingSim.pose()/twist()`). Its model state is reset like NumpyBackend's. The VESC commands are
   passed through unchanged (the driver's Ackermann conversion is set to the identity: `_conversion = "1,1,0"`).
 * `PhysxBackend`: `RacingSim(dynamics="physx", suspension=stock|real)`, many cars in one scene (one per window, `num_envs`),
@@ -193,7 +193,7 @@ class SingleTrackBackend(IsaacBackend):
         self._drivers = {}
 
     def _driver(self, cond: str):
-        from unicorn_sim.sim.single_track import SingleTrackDriver
+        from ur_isaac.sim.single_track import SingleTrackDriver
         if cond not in self._drivers:
             # identity conversion: RacingSim's command pair (speed, steer) carries (cmd_erpm, servo) unchanged; the harness's
             # parameters are passed (the same content as the driver's default file unless a session changes them)
@@ -259,7 +259,7 @@ class PhysxBackend(IsaacBackend):
         self.offs = g
         self.ref = np.zeros((self.B, 2))
         self.settle_error = None
-        from unicorn_sim.wheel_control import AckermannParams
+        from ur_isaac.wheel_control import AckermannParams
         self.prm = AckermannParams(wheelbase=car.WHEELBASE, track_width=car.TRACK_WIDTH, wheel_radius=car.WHEEL_RADIUS,
                                    max_steer=car.MAX_STEER, max_speed=100.0)
         self.kerpm = None
@@ -292,8 +292,8 @@ class PhysxBackend(IsaacBackend):
         and the suspension joints (as 2026-11-15 physx_handling.planar_write); wheel joint speeds from vw and the angle."""
         torch = self.torch
         from isaaclab.utils.math import quat_mul
-        from unicorn_sim.sim.racing_sim import _torch, _yaw_from_quat_xyzw
-        from unicorn_sim.wheel_control import ackermann_split, wheel_velocities
+        from ur_isaac.sim.racing_sim import _torch, _yaw_from_quat_xyzw
+        from ur_isaac.wheel_control import ackermann_split, wheel_velocities
         robot = self.rs.robot; n = self.B; dev = self.device
         ids = torch.arange(n, device=dev)
         pos = _torch(robot.data.root_link_pos_w).clone(); quat = _torch(robot.data.root_link_quat_w).clone()

@@ -172,7 +172,7 @@ class RoomMap:
         from scipy.ndimage import distance_transform_edt
         from scipy.spatial import cKDTree
 
-        from unicorn_sim.worlds.map_track import load_map
+        from ur_isaac.worlds.map_track import load_map
 
         m = load_map(yaml_path)
         assert m.origin[2] == 0.0
@@ -527,8 +527,8 @@ def stage_render() -> None:
     import torch
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
-    from unicorn_sim.vehicles import UNICORN_5 as car
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
+    from ur_isaac.vehicles import UNICORN_5 as car
 
     P = np.load(os.path.join(args.work, "poses.npz"))
     xy, yaw = P["xy"], P["yaw"]
@@ -540,7 +540,7 @@ def stage_render() -> None:
     N = G * bs
     tilt = tuple(float(v) for v in args.tilt_deg.split(","))
     if args.like_real:
-        from unicorn_sim.sim.racing_sim import scan_options
+        from ur_isaac.sim.racing_sim import scan_options
 
         # the cars stand level at the render's laser height: the v2 tilt is moved to give the physx car's floor line
         lidar = scan_options(args.like_real, laser_height=args.laser_z or car.WHEEL_RADIUS + car.LASER_MOUNT[2])
@@ -1134,7 +1134,7 @@ def stage_digest() -> None:
     import isaaclab.sim as sim_utils
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg
 
     wp_path = os.path.join(os.path.dirname(os.path.abspath(args.map)), "global_waypoints.json")
     with open(wp_path) as f:

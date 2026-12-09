@@ -138,7 +138,7 @@ def driver_checks() -> dict:
     import torch
     import yaml
 
-    from unicorn_sim.sim.single_track import DEFAULT_PARAMS_FILE, SingleTrackDriver
+    from ur_isaac.sim.single_track import DEFAULT_PARAMS_FILE, SingleTrackDriver
 
     with open(DEFAULT_PARAMS_FILE) as f:
         params = yaml.safe_load(f)
@@ -315,9 +315,9 @@ import yaml  # noqa: E402
 import isaaclab.sim as sim_utils  # noqa: E402
 from isaaclab_physx.physics import PhysxCfg  # noqa: E402
 
-from unicorn_sim.sim.f110_env import F110IsaacEnv  # noqa: E402
-from unicorn_sim.sim.single_track import DEFAULT_PARAMS_FILE  # noqa: E402
-from unicorn_sim.vehicles import UNICORN_5 as car  # noqa: E402
+from ur_isaac.sim.f110_env import F110IsaacEnv  # noqa: E402
+from ur_isaac.sim.single_track import DEFAULT_PARAMS_FILE  # noqa: E402
+from ur_isaac.vehicles import UNICORN_5 as car  # noqa: E402
 
 
 def _bias_and_wheelbase(params: dict | None) -> tuple[float, float]:

@@ -58,7 +58,7 @@ Version 0.1.1-beta (split from the lab's original repository at 0.1.0-beta; the 
 
 | Folder | Contents |
 |---|---|
-| `sysid/` | Code that fits the vehicle models to real-car records (command → motion), and its results (`sysid/out/`). The resulting `vehicle_params*.yaml` are published to `sim`'s `unicorn_sim/params/` with `python sysid/publish_params.py <sim>` (`--check` checks that they are the same) |
+| `sysid/` | Code that fits the vehicle models to real-car records (command → motion), and its results (`sysid/out/`). The resulting `vehicle_params*.yaml` are published to `sim`'s `ur_isaac/params/` with `python sysid/publish_params.py <sim>` (`--check` checks that they are the same) |
 | `scripts/validate/` | Validation harness: scores the simulator backends (numpy model, PhysX, O3) against the real car with the same ruler, using the same commands and the same initial state |
 | `scripts/closedloop/` | Compares runs in the hall, closed-loop with the stack, against the real car |
 | `scripts/sensors/` | Tools that extract sensor height, mounting angle and floor returns from real-car bags |
@@ -90,6 +90,8 @@ The command examples in the docs (`R=$SIM2REAL_RESULTS/...`) assume this variabl
 
 ## Install and run
 
+Needs UR-Isaac (repository `ur-isaac`, formerly `sim`) **0.2.0 or later**: the scripts import `ur_isaac`. The conda env of older installs (`racing-sim`) keeps working.
+
 ### With an agent
 
 Paste this into a coding agent (Claude Code, Codex, Gemini CLI, ...):
@@ -107,11 +109,11 @@ The real-car data is only on the lab server, so the agent cannot fetch it.
 
 ### By hand
 
-- `sim` (package `unicorn_sim`: RacingSim, car and sensor configs, single-track model, O3 tire module, hall and duct worlds) and its asset bundle (`sim-assets`). Run in the environment built by `sim`'s `install.sh`
+- `sim` (package `ur_isaac`: RacingSim, car and sensor configs, single-track model, O3 tire module, hall and duct worlds) and its asset bundle (`sim-assets`). Run in the environment built by `sim`'s `install.sh`
 - The fitting code uses a PyTorch environment; the video pipeline uses a separate Blender 5.2 and COLMAP environment
 - The real-car data (ROS 1 bags, converted npz) is only on the lab server
 
 ## Notes (to clean up before publishing)
 
 - The scripts' default data locations are relative to the user folder (`~`, `os.path.expanduser`). Real-car data (`~/Dataset/...`, `~/imu_odometry/...`) is not included; pass your own locations as options. Keep this as a private repository only.
-- The single-track model exists only once, in `sim`'s `unicorn_sim/sim/single_track_model.py`. `sysid/single_track_model.py` re-exports it.
+- The single-track model exists only once, in `sim`'s `ur_isaac/sim/single_track_model.py`. `sysid/single_track_model.py` re-exports it.

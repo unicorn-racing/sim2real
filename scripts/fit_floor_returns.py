@@ -228,8 +228,8 @@ def stage_drive():
     import torch
     from isaaclab_physx.physics import PhysxCfg
 
-    from unicorn_sim.sim.racing_sim import RacingSim, RacingSimCfg, scan_options
-    from unicorn_sim.vehicles import UNICORN_5 as car
+    from ur_isaac.sim.racing_sim import RacingSim, RacingSimCfg, scan_options
+    from ur_isaac.vehicles import UNICORN_5 as car
 
     P = np.load(os.path.join(args.work, "paths.npz"))
     runs = [s for s in args.runs.split(",") if s] or [str(x) for x in P["runs"]]

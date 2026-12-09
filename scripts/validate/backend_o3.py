@@ -1,5 +1,5 @@
 """O3 backend of the validation harness: `RacingSim(dynamics="physx", tire_model="pacejka")`, the PhysX articulated car
-with the fitted tire model and VESC drivetrain applied per wheel (`unicorn_sim/sim/tire_forces.py`).
+with the fitted tire model and VESC drivetrain applied per wheel (`ur_isaac/sim/tire_forces.py`).
 
 Everything is `PhysxBackend` (stand, planar move to the measured state `settle_s` before the window, settle with the
 recorded commands, re-sync at the window start; static command maps), plus:
@@ -27,7 +27,7 @@ class O3Backend(PhysxBackend):
         tires = self.rs.tires
         if tires is None:
             raise ValueError("O3Backend needs RacingSim(tire_model='pacejka')")
-        from unicorn_sim.sim.tire_forces import CONDITION_ALIASES
+        from ur_isaac.sim.tire_forces import CONDITION_ALIASES
         if tires.tf.condition != CONDITION_ALIASES.get(b.cond, b.cond):
             tires.set_tire(b.cond)
         self._batch = b
